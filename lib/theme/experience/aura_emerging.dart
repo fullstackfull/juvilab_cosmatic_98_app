@@ -25,7 +25,7 @@ class AuraEmergingPicture extends StatelessWidget {
   }) : covered = covered ?? behind;
 
   /// What a photograph goes out into where nothing else is asked for, by day as by night.
-  static const Color night = Color(0xFF341440);
+  static const Color night = Color(0xFF2a143b);
 
   /// Over how much of its foot a photograph on a tile goes out.
   static const double onATile = 84;

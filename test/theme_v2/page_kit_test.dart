@@ -14,7 +14,7 @@ import 'package:syriapharmacy/theme/experience/aura_glass.dart';
 import 'package:syriapharmacy/theme/experience/aura_scene.dart';
 
 const String _long =
-    'مجموعة العناية الكاملة بالبشرة الجافة والحساسة لكل الفصول من جوفلاب Complete hydrating collection';
+    'مجموعة العناية الكاملة بالبشرة الجافة والحساسة لكل الفصول من جوفيلاب Complete hydrating collection';
 
 /// The looks the parts are held in: as the shop wears them now, with the hardest corners and the widest lines, and with the softest.
 const Map<String, Map<String, dynamic>> _looks = <String, Map<String, dynamic>>{

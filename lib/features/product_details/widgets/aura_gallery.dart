@@ -386,14 +386,14 @@ class _LightOnThePhoto extends StatelessWidget {
             end: Alignment.bottomCenter,
             colors: isGone
                 ? const [
-                    Color(0x52170A1D),
-                    Color(0x52170A1D),
-                    Color(0x8F170A1D),
+                    Color(0x5215091D),
+                    Color(0x5215091D),
+                    Color(0x8F15091D),
                   ]
                 : const [
-                    Color(0x14F2E8FA),
+                    Color(0x14EDE8F4),
                     Color(0x00000000),
-                    Color(0x33170A1D),
+                    Color(0x3315091D),
                   ],
             stops: const [0, .62, 1],
           ),

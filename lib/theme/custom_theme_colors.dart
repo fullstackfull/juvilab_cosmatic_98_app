@@ -56,7 +56,7 @@ class BrandGradients {
       const LinearGradient(
         begin: Alignment(-0.42, -0.91),
         end: Alignment(0.42, 0.91),
-        colors: [Color(0xFF6A339A), Color(0xFF5B287B), Color(0xFF532463)],
+        colors: [Color(0xFF662D91), Color(0xFF662D91), Color(0xFF662D91)],
         stops: [0.0, 0.45, 0.85],
       );
 

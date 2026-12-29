@@ -21,7 +21,7 @@ class NotificationService {
           channelKey: 'health_reminders',
           channelName: 'Health Reminders',
           channelDescription: 'Notification channel for health and medication reminders',
-          defaultColor: const Color(0xFF9D50BB),
+          defaultColor: const Color(0xFF662D91),
           ledColor: Colors.white,
           importance: NotificationImportance.High,
           channelShowBadge: true,

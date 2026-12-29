@@ -147,7 +147,7 @@ class _NewsletterState extends State<_Newsletter> {
 
   /// The letters of the picture behind them, which the look's own may not be read on.
   Color _ink(ThemeStyle style) =>
-      style.look.isDark ? const Color(0xFFF7F7FA) : const Color(0xFF3B1C43);
+      style.look.isDark ? const Color(0xFFF5F3FA) : const Color(0xFF371C4B);
 
   Widget _words(BuildContext context,
       {required bool isCentred,

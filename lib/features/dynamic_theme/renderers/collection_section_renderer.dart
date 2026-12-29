@@ -613,7 +613,7 @@ class _LetterOfBrandsState extends State<_LetterOfBrands> {
     final style = ThemeStyle.of(context);
 
     return Material(
-      color: const Color(0xFFF8F9FC),
+      color: const Color(0xFFFCFDFE),
       shape: RoundedRectangleBorder(
         borderRadius: style.look.cardCorners,
         side: BorderSide(color: style.border),
@@ -641,7 +641,7 @@ class _LetterOfBrandsState extends State<_LetterOfBrands> {
             Text(brand.name,
                 textAlign: TextAlign.center,
                 textDirection: directionOf(brand.name),
-                style: _LetterOfBrands.nameStyle(const Color(0xFF3B1C43))),
+                style: _LetterOfBrands.nameStyle(const Color(0xFF371C4B))),
           ]),
         ),
       ),

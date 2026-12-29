@@ -275,7 +275,7 @@ class _LampPainter extends CustomPainter {
             ..shader = const LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0x99F8F9FB), Color(0x14F8F9FB)],
+              colors: [Color(0x99F7F6FA), Color(0x14F7F6FA)],
             ).createShader(lamp));
   }
 

@@ -160,7 +160,7 @@ void main() {
 
       expect(read.light.word('primary'), '#662D91');
       expect(read.light.word('accent'), '#ABCDEF');
-      expect(read.light.word('text'), '#26122E');
+      expect(read.light.word('text'), '#210E2E');
       expect(read.glass.blur, 14);
       expect(read.glass.enabled, isTrue);
       expect(read.glass.isGlass(GlassPlace.header), isTrue);

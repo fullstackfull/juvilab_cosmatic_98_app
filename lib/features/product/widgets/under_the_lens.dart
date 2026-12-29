@@ -222,7 +222,7 @@ class _RimPainter extends CustomPainter {
             ..shader = const LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Color(0xFF644383), Color(0xFF462450), Color(0xFF33143F)],
+              colors: [Color(0xFF674184), Color(0xFF662D91), Color(0xFF2A1539)],
             ).createShader(grip))
       ..drawRRect(
           RRect.fromRectAndRadius(Rect.fromLTWH(grip.right - 9, -9, 9, 18),

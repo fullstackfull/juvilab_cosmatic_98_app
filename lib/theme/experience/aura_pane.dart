@@ -168,7 +168,7 @@ class PaneDecoration extends Decoration {
       PaneKind.lamp => PaneDecoration(
           outline: shape,
           fill: garden.lampCard,
-          edge: const Color(0xE6F9F8FC),
+          edge: const Color(0xE6FBFAFB),
           line: const Color(0x00FFFFFF),
           lineWidth: width,
           shade: [

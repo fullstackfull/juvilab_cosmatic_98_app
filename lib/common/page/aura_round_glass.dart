@@ -96,14 +96,14 @@ class AuraRoundPlate extends StatelessWidget {
         color: isLit
             ? null
             : look.isDark
-                ? const Color(0x9E220E29)
+                ? const Color(0x9E1F0E2D)
                 : const Color(0xD6FFFFFF),
         gradient: isLit ? garden.lamp : null,
         border: Border.all(
           color: isLit
-              ? const Color(0x66F2E9FC)
+              ? const Color(0x66F4EEF7)
               : look.isDark
-                  ? const Color(0x33F2E5F9)
+                  ? const Color(0x33EEE7F3)
                   : garden.line,
         ),
         boxShadow: isLit

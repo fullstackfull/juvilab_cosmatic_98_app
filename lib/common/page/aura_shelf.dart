@@ -66,7 +66,7 @@ class AuraBoard extends StatelessWidget {
       painter: _BoardPainter(
         above: look.garden.sandBright.withValues(alpha: look.isDark ? .3 : .55),
         front: [look.garden.sandBright, look.garden.sand],
-        shade: look.isDark ? const Color(0x73000000) : const Color(0x243f2247),
+        shade: look.isDark ? const Color(0x73000000) : const Color(0x243c224f),
       ),
     );
   }

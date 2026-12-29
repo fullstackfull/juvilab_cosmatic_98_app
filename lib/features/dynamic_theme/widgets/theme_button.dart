@@ -40,7 +40,7 @@ class ThemeButton extends StatelessWidget {
   /// Whether it fills the room it is given. Any other is as wide as its words need.
   final bool isWide;
 
-  static const Color _ivory = Color(0xFFF8F9FC);
+  static const Color _ivory = Color(0xFFFCFDFE);
 
   static const ThemeActionResolver _actions = ThemeActionResolver();
 

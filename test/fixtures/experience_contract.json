@@ -116,15 +116,15 @@
             },
             "accent": {
                 "type": "color",
-                "default": "#C388D9"
+                "default": "#B296C8"
             },
             "on_accent": {
                 "type": "color",
-                "default": "#2A1035"
+                "default": "#1A0B24"
             },
             "background": {
                 "type": "color",
-                "default": "#F7F8FA"
+                "default": "#F9F7FB"
             },
             "surface": {
                 "type": "color",
@@ -132,23 +132,23 @@
             },
             "surface_alt": {
                 "type": "color",
-                "default": "#F1E8F8"
+                "default": "#F0EAF4"
             },
             "text": {
                 "type": "color",
-                "default": "#26122E"
+                "default": "#210E2E"
             },
             "muted_text": {
                 "type": "color",
-                "default": "#5F5669"
+                "default": "#645272"
             },
             "border": {
                 "type": "color",
-                "default": "#E0D8E8"
+                "default": "#E0D5E9"
             },
             "highlight": {
                 "type": "color",
-                "default": "#BE8FE8"
+                "default": "#C9B6D8"
             },
             "success": {
                 "type": "color",
@@ -170,47 +170,47 @@
         "dark": {
             "primary": {
                 "type": "color",
-                "default": "#D9BCF3"
+                "default": "#D1C0DE"
             },
             "on_primary": {
                 "type": "color",
-                "default": "#2A1035"
+                "default": "#1A0B24"
             },
             "accent": {
                 "type": "color",
-                "default": "#C388D9"
+                "default": "#B296C8"
             },
             "on_accent": {
                 "type": "color",
-                "default": "#240C2E"
+                "default": "#160A20"
             },
             "background": {
                 "type": "color",
-                "default": "#180A1E"
+                "default": "#110819"
             },
             "surface": {
                 "type": "color",
-                "default": "#2A1335"
+                "default": "#200E2D"
             },
             "surface_alt": {
                 "type": "color",
-                "default": "#43214F"
+                "default": "#35174B"
             },
             "text": {
                 "type": "color",
-                "default": "#F8F4FB"
+                "default": "#F7F4FA"
             },
             "muted_text": {
                 "type": "color",
-                "default": "#C9B8D2"
+                "default": "#C2B8CA"
             },
             "border": {
                 "type": "color",
-                "default": "#5E3D6C"
+                "default": "#563272"
             },
             "highlight": {
                 "type": "color",
-                "default": "#BE8FE8"
+                "default": "#C9B6D8"
             },
             "success": {
                 "type": "color",
@@ -226,7 +226,7 @@
             },
             "glass_tint": {
                 "type": "color",
-                "default": "#200E28"
+                "default": "#180B23"
             }
         },
         "typography": {
@@ -5440,36 +5440,36 @@
         "light": {
             "primary": "#662D91",
             "on_primary": "#FFFFFF",
-            "accent": "#C388D9",
-            "on_accent": "#2A1035",
-            "background": "#F7F8FA",
+            "accent": "#B296C8",
+            "on_accent": "#1A0B24",
+            "background": "#F9F7FB",
             "surface": "#FFFFFF",
-            "surface_alt": "#F1E8F8",
-            "text": "#26122E",
-            "muted_text": "#5F5669",
-            "border": "#E0D8E8",
-            "highlight": "#BE8FE8",
+            "surface_alt": "#F0EAF4",
+            "text": "#210E2E",
+            "muted_text": "#645272",
+            "border": "#E0D5E9",
+            "highlight": "#C9B6D8",
             "success": "#1A6650",
             "warning": "#80500A",
             "error": "#A8283A",
             "glass_tint": "#FFFFFF"
         },
         "dark": {
-            "primary": "#D9BCF3",
-            "on_primary": "#2A1035",
-            "accent": "#C388D9",
-            "on_accent": "#240C2E",
-            "background": "#180A1E",
-            "surface": "#2A1335",
-            "surface_alt": "#43214F",
-            "text": "#F8F4FB",
-            "muted_text": "#C9B8D2",
-            "border": "#5E3D6C",
-            "highlight": "#BE8FE8",
+            "primary": "#D1C0DE",
+            "on_primary": "#1A0B24",
+            "accent": "#B296C8",
+            "on_accent": "#160A20",
+            "background": "#110819",
+            "surface": "#200E2D",
+            "surface_alt": "#35174B",
+            "text": "#F7F4FA",
+            "muted_text": "#C2B8CA",
+            "border": "#563272",
+            "highlight": "#C9B6D8",
             "success": "#8ACDBB",
             "warning": "#E8BC72",
             "error": "#FFB3BC",
-            "glass_tint": "#200E28"
+            "glass_tint": "#180B23"
         },
         "typography": {
             "family_ar": "ibm_plex_sans_arabic",

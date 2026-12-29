@@ -69,7 +69,7 @@ class _AuraButtonState extends State<AuraButton> {
   bool _isPressed = false;
 
   /// The thin edge that catches the light on a lit button.
-  static const Color _rimOfLight = Color(0x4DF7F9FA);
+  static const Color _rimOfLight = Color(0x4DF7F3F8);
 
   bool get _isIdle =>
       widget.stage == ButtonStage.ready || widget.stage == ButtonStage.failed;
