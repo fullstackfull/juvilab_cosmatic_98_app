@@ -8,7 +8,7 @@ import 'package:syriapharmacy/localization/controllers/localization_controller.d
 import 'package:syriapharmacy/localization/models/language_model.dart';
 import 'package:syriapharmacy/utill/app_constants.dart';
 
-/// I1-16 criterion 5 (the app's half): Arabic is written right to left and English left to right. The app has a list of the languages it
+/// I1-16 criterion 5 (the app's half): Arabic is written right to left, English, French and Italian left to right. The app has a list of the languages it
 /// ships. The controller of the language says `isLtr` false for Arabic and true for every other language, and an app built with the
 /// controller's locale gets the direction of that language from Flutter. The two have to agree for every language of the list, so a
 /// language added to the list without its direction decided here fails.
@@ -22,6 +22,8 @@ void main() {
   const Map<String, bool> isLeftToRight = <String, bool>{
     'ar': false,
     'en': true,
+    'fr': true,
+    'it': true,
   };
 
   Future<LocalizationController> controllerSavedIn(
@@ -41,7 +43,7 @@ void main() {
       Locale(language.languageCode!, language.countryCode);
 
   test(
-      'the app ships Arabic and English, and no language whose direction was not decided',
+      'the app ships French, Italian, English and Arabic, and no language whose direction was not decided',
       () {
     expect(
       AppConstants.languages

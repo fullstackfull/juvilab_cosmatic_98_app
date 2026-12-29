@@ -13,7 +13,7 @@ import 'package:syriapharmacy/utill/app_constants.dart';
 import 'app_screen_harness.dart';
 import 'the_app_as_it_starts.dart';
 
-/// Arabic shows right to left and English left to right in the app (I1-16).
+/// Arabic shows right to left and the other languages left to right in the app (I1-16).
 ///
 /// The app here is the app: `MyApp`, with its own router and its own language controller, started the way `main()` starts it and read on the
 /// first screen it opens. `localization_direction_test` holds the controller and the list of languages. The second group is a sentence that
@@ -23,6 +23,8 @@ void main() {
       <String, ({String country, TextDirection direction})>{
     'ar': (country: 'SA', direction: TextDirection.rtl),
     'en': (country: 'US', direction: TextDirection.ltr),
+    'fr': (country: 'FR', direction: TextDirection.ltr),
+    'it': (country: 'IT', direction: TextDirection.ltr),
   };
 
   TextDirection directionDrawn(WidgetTester tester, Finder text) => tester

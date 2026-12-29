@@ -6,11 +6,11 @@ import 'package:flutter_test/flutter_test.dart';
 /// getTranslated falls back to the RAW KEY when a translation is missing, so a
 /// key absent from a language file ships as literal `view_all` text in that
 /// language. This scan keeps every statically-written key backed by both
-/// shipped languages.
+/// every shipped language.
 void main() {
   final Map<String, Set<String>> usedKeys = _collectUsedKeys();
 
-  for (final language in ['en', 'ar']) {
+  for (final language in ['en', 'ar', 'fr', 'it']) {
     test('every getTranslated key exists in $language.json', () {
       final Map<String, dynamic> values = json.decode(
           File('assets/language/$language.json').readAsStringSync())

@@ -185,7 +185,12 @@ class ScreenHarness {
         navigatorKey: navigatorKey,
         theme: theAppsTheme(),
         locale: locale,
-        supportedLocales: const <Locale>[Locale('en'), Locale('ar')],
+        supportedLocales: const <Locale>[
+          Locale('en'),
+          Locale('ar'),
+          Locale('fr'),
+          Locale('it'),
+        ],
         localizationsDelegates: appLocalizations,
         home: screen,
       ),

@@ -12,7 +12,7 @@ import 'app_screen_harness.dart';
 /// What an Arabic reader meets where a number, a telephone number or a chosen value stands beside words.
 void main() {
   test('every language has every form of every counted noun', () {
-    for (final language in ['ar', 'bn', 'en', 'es', 'hi']) {
+    for (final language in ['ar', 'bn', 'en', 'es', 'fr', 'hi', 'it']) {
       final words =
           jsonDecode(File('assets/language/$language.json').readAsStringSync())
               as Map<String, dynamic>;
