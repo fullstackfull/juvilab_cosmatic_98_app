@@ -8,6 +8,7 @@ import 'package:syriapharmacy/data/datasource/remote/dio/own_guest_interceptor.d
 import 'package:syriapharmacy/features/storefront/storefront_cache_key.dart';
 import 'package:syriapharmacy/features/storefront/storefront_config.dart';
 import 'package:syriapharmacy/features/storefront/storefront_scope.dart';
+import 'package:syriapharmacy/localization/spoken_language.dart';
 import 'package:syriapharmacy/utill/app_constants.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -35,7 +36,7 @@ class DioClient {
   }) {
     token = sharedPreferences.getString(AppConstants.userLoginToken);
     countryCode = sharedPreferences.getString(AppConstants.countryCode) ??
-        AppConstants.languages[0].countryCode;
+        SpokenLanguage.of(sharedPreferences).countryCode;
 
     // A stable per-installation id. Without it a signed-out shopper's analytics identity fell
     // back to a network hash that rotates daily — the same person counted as a new visitor every
@@ -129,14 +130,11 @@ class DioClient {
   }
 
   /// The `lang` header carries the LANGUAGE code — the backend sets its locale from it, and
-  /// everything localized keys on `ar`/`en`: DB catalog translations, translate() strings, and
+  /// everything localized keys on `fr`/`it`/`en`/`ar`: DB catalog translations, translate() strings, and
   /// the theme's per-field `_ar` overrides. This used to send the country code (`sa`), which
   /// matched none of them. Read from prefs on every request so a language switch applies
   /// immediately rather than after a restart.
-  String get _language =>
-      sharedPreferences.getString(AppConstants.languageCode) ??
-      AppConstants.languages[0].languageCode ??
-      'en';
+  String get _language => SpokenLanguage.of(sharedPreferences).languageCode!;
 
   // In-memory cache for ultra-fast response of duplicate requests in the same session
   static final Map<String, Response> _memoryCache = {};

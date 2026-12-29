@@ -1,6 +1,7 @@
 import 'dart:ui' show Color, FontWeight, Brightness;
 
 import 'package:flutter/foundation.dart';
+import 'package:intl/intl.dart' show Bidi;
 import 'package:syriapharmacy/theme/aura_identity.dart';
 import 'package:syriapharmacy/theme/experience/experience_contract.dart';
 
@@ -346,9 +347,15 @@ enum LookLoading { shimmer, pulse, none }
 class ExperienceSearch extends _Group {
   const ExperienceSearch._(super.values);
 
+  /// The phrases in [language]. What the merchant wrote in Arabic only is no example to somebody who reads another language.
   List<String> examplesIn(String language) {
-    final english = language == 'en' ? word('examples_en') : '';
-    final lines = english.isEmpty ? word('examples') : english;
+    final own = word('examples');
+    final english = word('examples_en');
+    final lines = switch (language) {
+      'ar' => own,
+      'en' => english.isEmpty ? own : english,
+      _ => Bidi.hasAnyRtl(own) ? '' : own,
+    };
     return lines.isEmpty ? const [] : lines.split('\n');
   }
 }

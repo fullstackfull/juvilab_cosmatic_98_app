@@ -291,7 +291,7 @@ Scenes (`AuraScene`) are our own pictures: bag, bag full, bell, bottle empty, lo
 
 ## 12. For who changes the kit
 
-- A new part goes into these two folders, is asked of the look, is drawn by day and by night, in Arabic and English, at 360 wide and with letters twice as large, and gets a line on this page.
+- A new part goes into these two folders, is asked of the look, is drawn by day and by night, in Arabic and French, at 360 wide and with letters twice as large, and gets a line on this page.
 - What is pressed is 44 at least, 48 where there is room, and says to a screen reader what it does.
 - Every word a customer reads has a key in `assets/language/ar.json` and `en.json`.
 - Only what the server said is shown. No invented scarcity, review, offer or clock.

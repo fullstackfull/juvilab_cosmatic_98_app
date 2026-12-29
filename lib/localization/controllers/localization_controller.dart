@@ -3,6 +3,7 @@ import 'package:syriapharmacy/data/datasource/remote/dio/dio_client.dart';
 import 'package:syriapharmacy/main.dart';
 import 'package:syriapharmacy/features/auth/controllers/auth_controller.dart';
 import 'package:syriapharmacy/features/dynamic_theme/controllers/dynamic_theme_controller.dart';
+import 'package:syriapharmacy/localization/spoken_language.dart';
 import 'package:syriapharmacy/utill/app_constants.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -16,8 +17,7 @@ class LocalizationController extends ChangeNotifier {
     _loadCurrentLanguage();
   }
 
-  Locale _locale = Locale(AppConstants.languages[0].languageCode!,
-      AppConstants.languages[0].countryCode);
+  late Locale _locale;
   bool _isLtr = true;
   int? _languageIndex;
 
@@ -60,11 +60,15 @@ class LocalizationController extends ChangeNotifier {
   }
 
   Future<void> _loadCurrentLanguage() async {
+    final spoken = SpokenLanguage.of(sharedPreferences);
+    final isChosen = spoken.languageCode ==
+        sharedPreferences!.getString(AppConstants.languageCode);
     _locale = Locale(
-        sharedPreferences!.getString(AppConstants.languageCode) ??
-            AppConstants.languages[0].languageCode!,
-        sharedPreferences!.getString(AppConstants.countryCode) ??
-            AppConstants.languages[0].countryCode);
+        spoken.languageCode!,
+        (isChosen
+                ? sharedPreferences!.getString(AppConstants.countryCode)
+                : null) ??
+            spoken.countryCode);
     _isLtr = _locale.languageCode != 'ar';
     for (int index = 0; index < AppConstants.languages.length; index++) {
       if (AppConstants.languages[index].languageCode == locale.languageCode) {
@@ -83,10 +87,11 @@ class LocalizationController extends ChangeNotifier {
 
   /// The code the shop keeps a language under. Its messages to the customer are written in what is kept, so a code that is none of its
   /// languages would leave them without words.
-  static String shopsCodeOf(String? languageCode) =>
-      languageCode == 'ar' ? 'sa' : 'en';
+  static String shopsCodeOf(String? languageCode) => switch (languageCode) {
+        'ar' => 'sa',
+        'fr' || 'it' => languageCode!,
+        _ => 'en',
+      };
 
-  String? getCurrentLanguage() => shopsCodeOf(
-      sharedPreferences!.getString(AppConstants.languageCode) ??
-          _locale.languageCode);
+  String? getCurrentLanguage() => shopsCodeOf(_locale.languageCode);
 }

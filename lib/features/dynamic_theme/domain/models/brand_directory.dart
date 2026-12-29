@@ -1,3 +1,5 @@
+import 'package:syriapharmacy/helper/without_accents.dart';
+
 /// A brand as the shop answers it, reduced to what a directory of them shows.
 class ListedBrand {
   const ListedBrand({this.id, this.slug, required this.name, this.image});
@@ -71,9 +73,10 @@ Map<String, List<ListedBrand>> brandsByLetter(List<ListedBrand> brands) {
   return {...letters, if (signs.isNotEmpty) '#': signs};
 }
 
-/// Those of [brands] whose name holds [words], however its alefs are written.
+/// Those of [brands] whose name holds [words], however its alefs and its accents are written.
 List<ListedBrand> brandsNamed(String words, List<ListedBrand> brands) {
-  String plain(String text) => text.trim().replaceAll(_alef, 'ا').toLowerCase();
+  String plain(String text) =>
+      withoutAccents(text.trim()).replaceAll(_alef, 'ا').toLowerCase();
   final wanted = plain(words);
 
   return wanted.isEmpty

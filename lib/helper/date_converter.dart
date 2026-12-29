@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:syriapharmacy/localization/counted_words.dart';
 import 'package:syriapharmacy/localization/language_constrants.dart';
+import 'package:syriapharmacy/localization/spoken_language.dart';
 import 'package:syriapharmacy/main.dart';
 import 'package:intl/intl.dart';
 
@@ -13,9 +14,19 @@ class DateConverter {
         : Localizations.maybeLocaleOf(context)?.languageCode;
 
     return language != null && DateFormat.localeExists(language)
-        ? (DateFormat(pattern, language)..useNativeDigits = false)
+        ? (DateFormat(_asReadIn(language, pattern), language)
+          ..useNativeDigits = false)
         : DateFormat(pattern);
   }
+
+  /// France and Italy read the day before its month and a clock of twenty-four hours.
+  static String _asReadIn(String language, String pattern) =>
+      readsTwentyFourHours(language)
+          ? pattern
+              .replaceAll(RegExp('hh?:mm a'), 'HH:mm')
+              .replaceAll('MMMM d, yyyy', 'd MMMM yyyy')
+              .replaceAll(RegExp(r'MMM, ?y+'), 'MMM yyyy')
+          : pattern;
 
   /// The day alone, with its year when it is not this one.
   static String dayOf(DateTime moment) {
@@ -201,7 +212,7 @@ class DateConverter {
     DateTime localDateTime = dateTime.toLocal();
 
     if (!localDateTime.difference(justNow).isNegative) {
-      return 'just now';
+      return getTranslated('just_now', Get.context!)!;
     }
 
     String roughTimeString = _written('jm').format(dateTime);
@@ -217,7 +228,7 @@ class DateConverter {
     if (localDateTime.day == yesterday.day &&
         localDateTime.month == now.month &&
         localDateTime.year == now.year) {
-      return 'yesterday';
+      return getTranslated('yesterday', Get.context!)!;
     }
 
     if (now.difference(localDateTime).inDays < 4) {

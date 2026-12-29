@@ -12,6 +12,7 @@ import 'package:syriapharmacy/features/storefront/storefront_cache_key.dart';
 import 'package:syriapharmacy/features/storefront/storefront_scope.dart';
 import 'package:syriapharmacy/helper/db_helper.dart';
 import 'package:syriapharmacy/main.dart';
+import 'package:syriapharmacy/localization/spoken_language.dart';
 import 'package:syriapharmacy/utill/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -49,7 +50,7 @@ class DataSyncRepo implements DataSyncRepoInterface {
       }..remove(AppConstants.guestProofHeader);
 
   String _getLangAwareUri(String uri) {
-    final lang = sharedPreferences?.getString(AppConstants.languageCode) ?? 'en';
+    final lang = SpokenLanguage.of(sharedPreferences).languageCode;
     return '$uri#$lang';
   }
 

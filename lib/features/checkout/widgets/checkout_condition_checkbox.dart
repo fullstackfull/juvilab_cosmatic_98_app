@@ -58,7 +58,7 @@ class CheckoutConditionCheckBox extends StatelessWidget {
                           ? comma
                           : isArabic
                               ? ' '
-                              : ' and '),
+                              : ' ${getTranslated('and', context)!.toLowerCase()} '),
                 WidgetSpan(
                   alignment: PlaceholderAlignment.baseline,
                   baseline: TextBaseline.alphabetic,

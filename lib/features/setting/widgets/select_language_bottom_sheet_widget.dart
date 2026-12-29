@@ -94,7 +94,7 @@ class LanguageLetter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-        child: Text(language.languageCode == 'ar' ? 'ع' : 'A',
+        child: Text(language.languageCode == 'ar' ? 'ع' : language.languageName![0],
             textScaler: TextScaler.noScaling,
             style: tajawalBlack.copyWith(
                 fontSize: size,

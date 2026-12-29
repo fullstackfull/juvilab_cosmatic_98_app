@@ -358,17 +358,28 @@ class AppConstants {
   static const String demoTopic = 'sixvalley';
   static const String userAddress = 'user_address';
 
+  /// The languages of the shop in its own order. The first is spoken to whoever has chosen none and whose telephone speaks none of them.
   static List<LanguageModel> languages = [
     LanguageModel(
-        imageUrl: Images.ar,
-        languageName: 'العربية',
-        countryCode: 'SA',
-        languageCode: 'ar'),
+        imageUrl: Images.fr,
+        languageName: 'Français',
+        countryCode: 'FR',
+        languageCode: 'fr'),
+    LanguageModel(
+        imageUrl: Images.it,
+        languageName: 'Italiano',
+        countryCode: 'IT',
+        languageCode: 'it'),
     LanguageModel(
         imageUrl: Images.en,
         languageName: 'English',
         countryCode: 'US',
         languageCode: 'en'),
+    LanguageModel(
+        imageUrl: Images.ar,
+        languageName: 'العربية',
+        countryCode: 'SA',
+        languageCode: 'ar'),
   ];
 
   static const reviewList = ['very_bad', 'bad', 'good', 'very_good', 'best'];

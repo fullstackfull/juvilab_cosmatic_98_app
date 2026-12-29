@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:syriapharmacy/utill/app_constants.dart';
 
 class CountryCodeHelper{
 
@@ -29,7 +30,10 @@ class CountryCodeHelper{
   /// country's own language, and the shop did not know Saudi Arabia by the one it writes, so that the region and the city of an address
   /// were left out of it.
   static Future<void> readNames() async {
-    for (final language in const [_shops, 'ar']) {
+    for (final language in {
+      _shops,
+      for (final spoken in AppConstants.languages) spoken.languageCode!
+    }) {
       _names[language] ??= _namesIn(await rootBundle.loadString(
           'packages/country_code_picker/src/i18n/$language.json'));
     }

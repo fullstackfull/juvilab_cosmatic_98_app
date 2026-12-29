@@ -13,7 +13,7 @@ String withoutMaker(String name, String maker) {
   final who = RegExp.escape(maker);
   final rest = name
       .replaceFirst(RegExp('^$who\\s+', caseSensitive: false), '')
-      .replaceFirst(RegExp('\\s+من\\s+$who(?=\\s|\$)'), '');
+      .replaceFirst(RegExp('\\s+(?:من|de|di)\\s+$who(?=\\s|\$)'), '');
   if (rest == name || !_word.hasMatch(rest)) return name;
   return rest[0].toUpperCase() + rest.substring(1);
 }

@@ -182,10 +182,14 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget _form(AuthController account, LoginOption? option) {
-    final question =
-        Provider.of<LocalizationController>(context, listen: false).isLtr
-            ? '?'
-            : '؟';
+    final question = switch (
+        Provider.of<LocalizationController>(context, listen: false)
+            .locale
+            .languageCode) {
+      'ar' => '؟',
+      'fr' => '\u00A0?',
+      _ => '?',
+    };
 
     return Form(
       key: _formKeyLogin,
