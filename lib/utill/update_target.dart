@@ -20,7 +20,7 @@ class UpdateTarget {
 
   /// The App Store, scoped to the storefront of the live market. A country-less apps.apple.com path is a web page the customer has to
   /// search in again; a storefront path opens the App Store itself, and Apple moves a customer signed into another storefront to their own.
-  static const String _appStoreStorefront = 'us';
+  static const String _appStoreStorefront = 'it';
   static const String _appStoreSearch =
       'https://apps.apple.com/$_appStoreStorefront/search?media=software&term=';
 

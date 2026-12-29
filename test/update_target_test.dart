@@ -112,7 +112,7 @@ const String _playStoreApp = 'market://details?id=com.juvelab.app';
 const String _playStorePage =
     'https://play.google.com/store/apps/details?id=com.juvelab.app';
 const String _appStoreSearch =
-    'https://apps.apple.com/us/search?media=software&term=JuveLab';
+    'https://apps.apple.com/it/search?media=software&term=JuveLab';
 const List<String> _androidStore = <String>[_playStoreApp, _playStorePage];
 const List<String> _iosStore = <String>[_appStoreSearch];
 

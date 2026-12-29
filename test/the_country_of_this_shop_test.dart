@@ -8,10 +8,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// The app goes by the country of the shop it was built for. It went by Saudi Arabia in every shop, so an Iraqi shop that opened a second
 /// country opened on Saudi Arabia, and what it sold before its shop had answered was counted in the money of another country.
 void main() {
-  /// This is a shop of Syria.
+  /// This is a shop of Italy.
   test('this shop is a shop of its own country', () {
-    expect(HomeCountry.ofThisShop.code, 'SY');
-    expect(HomeCountry.ofThisShop.currency, 'SYP');
+    expect(HomeCountry.ofThisShop.code, 'IT');
+    expect(HomeCountry.ofThisShop.currency, 'EUR');
   });
 
   group('a shop of a country outside the Gulf', () {

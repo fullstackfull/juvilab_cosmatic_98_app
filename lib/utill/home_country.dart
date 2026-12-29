@@ -8,7 +8,7 @@ class HomeCountry {
   const HomeCountry({required this.code, required this.currency});
 
   static const HomeCountry ofThisShop =
-      HomeCountry(code: 'SY', currency: 'SYP');
+      HomeCountry(code: 'IT', currency: 'EUR');
 
   /// Two letters, in capitals.
   final String code;
