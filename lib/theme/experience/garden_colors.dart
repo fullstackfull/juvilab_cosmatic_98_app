@@ -29,7 +29,7 @@ abstract final class GardenPalette {
     'on_accent': '#321945',
     'background': '#180B21',
     'surface': '#2F1840',
-    'surface_alt': '#662D91',
+    'surface_alt': '#4C226D',
     'muted_text': '#B5ABBD',
     'border': '#462C5A',
     'highlight': '#D2C1DE',
@@ -307,7 +307,7 @@ class GardenColors {
     lampCard: _sandLamp,
     lampCardInk: Color(0xFF321945),
     heat: [
-      Color(0x0EE2D8EA), Color(0xFF662D91), Color(0xFF662D91), //
+      Color(0x0EE2D8EA), Color(0xFF4C226D), Color(0xFF662D91), //
       Color(0xFF9872B5), Color(0xFFC8B3D7), Color(0xFFEDE7F1),
     ],
     chart: [
