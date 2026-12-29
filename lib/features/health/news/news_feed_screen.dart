@@ -44,7 +44,7 @@ class NewsFeedScreen extends StatelessWidget {
           }
 
           if (provider.newsPosts.isEmpty) {
-            return Center(child: TextgetTranslated('health_news_none', context)!);
+            return Center(child: Text(getTranslated('health_news_none', context)!));
           }
 
           return SingleChildScrollView(
