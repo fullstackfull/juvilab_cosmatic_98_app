@@ -3,7 +3,7 @@
      platform before the runtime exists.
 
      Deliberately flat, since splash tooling does not render gradients consistently,
-     and never white, which used to flash before the app's own opening took over. The
+     and the same white as the app's own opening, which takes over from it. The
      logo is one picture per density, because a splash drawable renders neither an SVG
      nor a scaled bitmap: tool/generate_launch_assets.sh draws them. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
