@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:syriapharmacy/localization/language_constrants.dart';
+import 'package:syriapharmacy/main.dart';
 import 'package:universal_platform/universal_platform.dart';
 
 class NotificationService {
@@ -149,12 +151,12 @@ class NotificationService {
       actionButtons: [
         NotificationActionButton(
           key: 'DISMISS',
-          label: 'تم تناول الدواء',
+          label: getTranslated('health_medicine_taken', Get.context!)!,
           actionType: ActionType.DismissAction,
         ),
         NotificationActionButton(
           key: 'OPEN',
-          label: 'فتح التطبيق',
+          label: getTranslated('health_open_the_app', Get.context!)!,
           actionType: ActionType.Default,
         ),
       ],

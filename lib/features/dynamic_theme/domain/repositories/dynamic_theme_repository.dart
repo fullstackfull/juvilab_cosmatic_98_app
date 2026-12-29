@@ -14,6 +14,7 @@ import 'package:syriapharmacy/features/dynamic_theme/engine/capability_registry.
 import 'package:syriapharmacy/features/dynamic_theme/theme_preview.dart';
 import 'package:syriapharmacy/features/storefront/storefront_scope.dart';
 import 'package:syriapharmacy/helper/db_helper.dart';
+import 'package:syriapharmacy/localization/spoken_language.dart';
 import 'package:syriapharmacy/main.dart';
 import 'package:syriapharmacy/utill/app_constants.dart';
 
@@ -36,6 +37,10 @@ class DynamicThemeRepository implements DynamicThemeRepositoryInterface {
   /// The cache key for a page's payload. Namespaced under the endpoint so it cannot collide with
   /// the raw endpoint entry the generic sync layer might write for the same path.
   String _cacheKey(String page) => '${AppConstants.themeHomeUri}::$page';
+
+  /// The language the shop is asked in. A page is composed in it, so it is kept with the page.
+  String? get _language =>
+      SpokenLanguage.of(dioClient.sharedPreferences).languageCode;
 
   /// Forget every cached theme page on disk. Called when the server reports nothing published:
   /// a withdrawn theme kept on disk would come back on every cold start forever.
@@ -195,6 +200,11 @@ class DynamicThemeRepository implements DynamicThemeRepositoryInterface {
       final cached = await _database.getCacheResponseById(_cacheKey(page));
       if (cached == null) return null;
 
+      // Written in a language the app no longer speaks: whoever chose none has changed the one of their telephone.
+      final kept = jsonDecode(cached.header);
+      final language = kept is Map ? kept['language'] : null;
+      if (language != null && language != _language) return null;
+
       final decoded = jsonDecode(cached.response);
       if (decoded is! Map) return null;
 
@@ -219,7 +229,8 @@ class DynamicThemeRepository implements DynamicThemeRepositoryInterface {
         id: _cacheKey(payload.page),
         data: CacheResponseCompanion(
           endPoint: Value(_cacheKey(payload.page)),
-          header: Value(jsonEncode({'revision': payload.revision})),
+          header: Value(jsonEncode(
+              {'revision': payload.revision, 'language': _language})),
           response: Value(jsonEncode(raw)),
           isSuccess: const Value(true),
         ),

@@ -1,8 +1,13 @@
+import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:syriapharmacy/data/datasource/remote/dio/dio_client.dart';
 import 'package:syriapharmacy/data/datasource/remote/dio/logging_interceptor.dart';
+import 'package:syriapharmacy/data/local/cache_response.dart';
+import 'package:syriapharmacy/features/dynamic_theme/domain/models/theme_schema.dart';
+import 'package:syriapharmacy/features/dynamic_theme/domain/repositories/dynamic_theme_repository.dart';
 import 'package:syriapharmacy/localization/controllers/localization_controller.dart';
 import 'package:syriapharmacy/localization/spoken_language.dart';
 import 'package:syriapharmacy/utill/app_constants.dart';
@@ -67,5 +72,39 @@ void main() {
 
     expect(LocalizationController(
           sharedPreferences: preferences, dioClient: null).locale, const Locale('it', 'IT'));
+  });
+
+  test('a page kept in another language than the one of the telephone is not shown',
+      () async {
+    driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+    final AppDatabase pages = AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(pages.close);
+    SpokenLanguage.thePhoneSpeaks(const Locale('fr'));
+    final DynamicThemeRepository repository = DynamicThemeRepository(
+      dioClient: DioClient('https://shop.test', null,
+          loggingInterceptor: LoggingInterceptor(),
+          sharedPreferences: await chosen(null)),
+      localDatabase: pages,
+    );
+    final Map<String, dynamic> page = <String, dynamic>{
+      'page': 'home',
+      'revision': 1,
+      'schema_version': 1,
+      'checksum': 'in French',
+      'sections': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'uuid': 'one',
+          'type': 'hero_banner',
+          'variant': 'default',
+          'settings': <String, dynamic>{},
+          'blocks': <dynamic>[],
+        },
+      ],
+    };
+    await repository.writeCachedPayload(ThemePayload.fromJson(page), page);
+
+    expect((await repository.readCachedPayload())?.checksum, 'in French');
+    SpokenLanguage.thePhoneSpeaks(const Locale('it'));
+    expect(await repository.readCachedPayload(), isNull);
   });
 }
