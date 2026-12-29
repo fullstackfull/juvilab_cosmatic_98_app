@@ -20,7 +20,7 @@ class AuraWindow extends StatelessWidget {
   /// brightest lamp of a dark page.
   final bool isDimmed;
 
-  static const Color nightShade = Color(0x2403110B);
+  static const Color nightShade = Color(0x24170A1D);
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +32,7 @@ class AuraWindow extends StatelessWidget {
         outline,
         direction: direction,
         edge: look.isDark ? look.garden.edgeLit : const Color(0xE6FFFFFF),
-        line: look.isDark ? look.garden.line : const Color(0x24063522),
+        line: look.isDark ? look.garden.line : const Color(0x24441C51),
       ),
       child: _cut(
         direction,

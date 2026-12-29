@@ -226,7 +226,7 @@ Future<void> _aLookChangesAroundWhatIsTyped(
   await seen('typing');
   _looks.take(_with(published, {
     'shape': {'radius_card': 6, 'radius_button': 8, 'radius_input': 6},
-    'light': {'background': '#FBF5EA', 'surface_alt': '#F1E3CD'},
+    'light': {'background': '#F8F7FA', 'surface_alt': '#E4E4F0'},
     'components': {'mobile_nav': 'docked'},
   }));
   await customer.wait(1500);
