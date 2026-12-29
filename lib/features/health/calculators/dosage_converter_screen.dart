@@ -15,6 +15,7 @@ class _DosageConverterScreenState extends State<DosageConverterScreen> {
   final _val2Controller = TextEditingController();
   double _result = 0.0;
   String _safetyStatus = '';
+  bool _isWarned = false;
 
   @override
   void initState() {
@@ -29,6 +30,7 @@ class _DosageConverterScreenState extends State<DosageConverterScreen> {
 
     setState(() {
       _result = v1 * v2;
+      _isWarned = _result > 500;
       if (_result > 500) {
         _safetyStatus = (getTranslated('dosageWarningHigh', context) ?? 'dosageWarningHigh');
       } else if (_result <= 0) {
@@ -127,7 +129,7 @@ class _DosageConverterScreenState extends State<DosageConverterScreen> {
   }
 
   Widget _buildSafetyStatus(bool isDark) {
-    final isWarning = _safetyStatus.contains('Warning') || _safetyStatus.contains('تحذير');
+    final isWarning = _isWarned;
     final bgColor = isWarning
         ? (isDark ? Colors.orange[900]!.withOpacity(0.3) : Colors.orange[100])
         : (isDark ? Colors.green[900]!.withOpacity(0.3) : Colors.green[100]);

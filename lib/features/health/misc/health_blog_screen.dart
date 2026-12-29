@@ -6,27 +6,27 @@ import 'package:flutter_animate/flutter_animate.dart';
 class HealthBlogScreen extends StatelessWidget {
   const HealthBlogScreen({super.key});
 
-  static List<Map<String, String>> _getArticles(bool isAr) => [
+  static List<Map<String, String>> _getArticles(BuildContext context) => [
     {
-      'title': isAr ? 'أهمية شرب المياه في الصيف' : 'Importance of Hydration in Summer',
-      'summary': isAr ? 'اكتشف أفضل الأطعمة التي تساعد في تقوية عضلة القلب وتقليل الكوليسترول...' : 'Discover the best foods that help strengthen the heart muscle and reduce cholesterol...',
+      'title': getTranslated('health_article_water', context)!,
+      'summary': getTranslated('health_article_water_summary', context)!,
       'image': 'https://images.unsplash.com/photo-1544145945-f904253d0c7e?w=800',
-      'category': isAr ? 'تغذية' : 'Nutrition',
-      'readTime': isAr ? '٥ دقائق' : '5 min'
+      'category': getTranslated('health_topic_nutrition', context)!,
+      'readTime': getTranslated('health_read_in_five', context)!
     },
     {
-      'title': isAr ? 'كيف تقوي مناعتك في الشتاء؟' : 'How to Boost Immunity in Winter?',
-      'summary': isAr ? 'خطوات بسيطة وعملية لتقليل التوتر ومستويات الضغط في حياتك الشخصية والمهنية...' : 'Simple and practical steps to reduce anxiety and stress levels in your professional and personal life...',
+      'title': getTranslated('health_article_winter', context)!,
+      'summary': getTranslated('health_article_winter_summary', context)!,
       'image': 'https://images.unsplash.com/photo-1512438248408-106ea96289af?w=800',
-      'category': isAr ? 'وقاية' : 'Prevention',
-      'readTime': isAr ? '٧ دقائق' : '7 min'
+      'category': getTranslated('health_topic_prevention', context)!,
+      'readTime': getTranslated('health_read_in_seven', context)!
     },
     {
-      'title': isAr ? 'فوائد الرياضة الصباحية' : 'Benefits of Morning Exercise',
-      'summary': isAr ? 'لماذا يعتبر الماء العنصر الأهم في رحلة إنقاص الوزن وتحسين صحة البشرة...' : 'Why water is considered the most important element in the weight loss journey and improving skin health...',
+      'title': getTranslated('health_article_morning', context)!,
+      'summary': getTranslated('health_article_morning_summary', context)!,
       'image': 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800',
-      'category': isAr ? 'عام' : 'General',
-      'readTime': isAr ? '٤ دقائق' : '4 min'
+      'category': getTranslated('health_topic_general', context)!,
+      'readTime': getTranslated('health_read_in_four', context)!
     }
   ];
 
@@ -34,8 +34,7 @@ class HealthBlogScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final isAr = Localizations.localeOf(context).languageCode == 'ar';
-    final articles = _getArticles(isAr);
+    final articles = _getArticles(context);
 
     return Scaffold(
       backgroundColor: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),

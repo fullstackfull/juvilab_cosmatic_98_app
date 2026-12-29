@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import 'package:syriapharmacy/helper/date_converter.dart';
 import 'package:syriapharmacy/localization/language_constrants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -147,7 +148,7 @@ class _BloodPressureScreenState extends State<BloodPressureScreen> {
             final rec = _records[index];
             final sys = (rec['value1'] as num).toInt();
             final dia = (rec['value2'] as num).toInt();
-            final time = DateFormat('hh:mm a').format(DateTime.parse(rec['timestamp']));
+            final time = DateConverter.timeOf(DateTime.parse(rec['timestamp']));
             return _buildHistoryItem('$sys/$dia ${(getTranslated('mmHg', context) ?? 'mmHg')}', time, isDark);
           },
         ),

@@ -116,7 +116,7 @@ class _DailyStepsScreenState extends State<DailyStepsScreen> {
                     style: TextStyle(color: Colors.grey[500], fontSize: 16),
                   ),
                   Text(
-                    getTranslated('stepsOfGoal', context) ?? (Localizations.localeOf(context).languageCode == 'ar' ? 'خطوة' : 'steps'),
+                    getTranslated('stepsOfGoal', context)!,
                     style: TextStyle(color: Colors.grey[500], fontSize: 16),
                   ),
                 ],

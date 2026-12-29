@@ -19,7 +19,6 @@ class NewsFeedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isAr = Localizations.localeOf(context).languageCode == 'ar';
     final primaryColor = Theme.of(context).primaryColor;
 
     return Scaffold(
@@ -28,7 +27,7 @@ class NewsFeedScreen extends StatelessWidget {
         elevation: 0,
         backgroundColor: primaryColor,
         title: Text(
-          isAr ? 'الأخبار' : 'News',
+          getTranslated('news', context)!,
           style: TextStyle(
             fontSize: 20.fz,
             fontWeight: FontWeight.bold,
@@ -45,7 +44,7 @@ class NewsFeedScreen extends StatelessWidget {
           }
 
           if (provider.newsPosts.isEmpty) {
-            return Center(child: Text(isAr ? 'لا توجد أخبار حالياً' : 'No news currently'));
+            return Center(child: TextgetTranslated('health_news_none', context)!);
           }
 
           return SingleChildScrollView(
@@ -85,7 +84,7 @@ class NewsFeedScreen extends StatelessWidget {
                       ),
                       const SizedBox(width: 10),
                       Text(
-                        isAr ? 'آخر الأخبار والمقالات' : 'Latest News & Articles',
+                        getTranslated('health_news_and_articles', context)!,
                         style: TextStyle(
                           fontSize: 16.fz,
                           fontWeight: FontWeight.bold,

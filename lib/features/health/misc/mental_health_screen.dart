@@ -302,8 +302,7 @@ class _BreathingExerciseOverlayState extends State<_BreathingExerciseOverlay> wi
 
   @override
   Widget build(BuildContext context) {
-    final isAr = Localizations.localeOf(context).languageCode == 'ar';
-    _instruction = _isInhale ? (isAr ? 'شهيق' : 'Inhale') : (isAr ? 'زفير' : 'Exhale');
+    _instruction = _isInhale ? getTranslated('health_breathe_in', context)! : getTranslated('health_breathe_out', context)!;
 
     return Scaffold(
       backgroundColor: Colors.transparent,

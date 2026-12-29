@@ -127,7 +127,6 @@ class _HealthHomeScreenState extends State<HealthHomeScreen>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isAr   = Localizations.localeOf(context).languageCode == 'ar';
     final pc     = Theme.of(context).primaryColor;
     final bg     = isDark ? const Color(0xFF0D1117) : const Color(0xFFF2F6FC);
 
@@ -146,7 +145,6 @@ class _HealthHomeScreenState extends State<HealthHomeScreen>
               child: _Header(
                 score: _score,
                 scoreColor: _scoreColor,
-                isAr: isAr,
                 primaryColor: pc,
                 onRefresh: () {
                   context.read<NewsProvider>().fetchNews();
@@ -158,7 +156,7 @@ class _HealthHomeScreenState extends State<HealthHomeScreen>
             // 2. Stat chips
             SliverToBoxAdapter(
               child: _StatsRow(
-                isAr: isAr, isDark: isDark,
+                isDark: isDark,
                 water: _water, sleep: _sleep,
                 steps: _steps, mood: _mood,
               ),
@@ -175,7 +173,6 @@ class _HealthHomeScreenState extends State<HealthHomeScreen>
                     items: items,
                     ctrl: _newsCtrl,
                     currentPage: _newsPage,
-                    isAr: isAr,
                     isDark: isDark,
                     primaryColor: pc,
                     onPageChanged: (i) => setState(() => _newsPage = i),
@@ -204,7 +201,7 @@ class _HealthHomeScreenState extends State<HealthHomeScreen>
                     ),
                     SizedBox(width: 10.w),
                     Text(
-                      isAr ? 'الأدوات الصحية' : 'Health Tools',
+                      getTranslated('health_tools', context)!,
                       style: TextStyle(
                         fontSize: 19.fz, fontWeight: FontWeight.bold,
                         color: isDark ? Colors.white : const Color(0xFF0F172A),
@@ -219,14 +216,14 @@ class _HealthHomeScreenState extends State<HealthHomeScreen>
             SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 0),
-                child: _PremiumTabBar(ctrl: _tabCtrl, isAr: isAr, isDark: isDark, pc: pc),
+                child: _PremiumTabBar(ctrl: _tabCtrl, isDark: isDark, pc: pc),
               ),
             ),
 
             // 6. Tool grid (using SliverPadding + SliverGrid)
             SliverPadding(
               padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 32.h),
-              sliver: _buildSliverGrid(isAr, isDark),
+              sliver: _buildSliverGrid(isDark),
             ),
           ],
         ),
@@ -234,13 +231,13 @@ class _HealthHomeScreenState extends State<HealthHomeScreen>
     );
   }
 
-  SliverGrid _buildSliverGrid(bool isAr, bool isDark) {
+  SliverGrid _buildSliverGrid(bool isDark) {
     final List<_ToolItem> items;
     switch (_tabCtrl.index) {
-      case 1:  items = _vitals(isAr); break;
-      case 2:  items = _calcs(isAr);  break;
-      case 3:  items = _guide(isAr);  break;
-      default: items = _daily(isAr);
+      case 1:  items = _vitals(); break;
+      case 2:  items = _calcs();  break;
+      case 3:  items = _guide();  break;
+      default: items = _daily();
     }
 
     return SliverGrid(
@@ -307,35 +304,35 @@ class _HealthHomeScreenState extends State<HealthHomeScreen>
     );
   }
 
-  List<_ToolItem> _daily(bool a) => [
-    _ToolItem('assets/images/health/category/شرب الماء.webp',        a?'شرب الماء':'Water',     const Color(0xFF2196F3), const WaterReminderScreen()),
-    _ToolItem('assets/images/health/category/متتبع النوم.webp',      a?'متتبع النوم':'Sleep',    const Color(0xFF7C3AED), const SleepTrackerScreen()),
-    _ToolItem('assets/images/health/category/خطواتي.webp',           a?'خطواتي':'Steps',        const Color(0xFF10B981), const DailyStepsScreen()),
-    _ToolItem('assets/images/health/category/حاسبة الدوره.webp',     a?'الدورة':'Period',       const Color(0xFFE91E8C), const PeriodTrackerScreen()),
-    _ToolItem('assets/images/health/category/متابعة الحمل.webp',     a?'الحمل':'Pregnancy',    const Color(0xFFFF7043), const PregnancyTrackerScreen()),
+  List<_ToolItem> _daily() => [
+    _ToolItem('assets/images/health/category/شرب الماء.webp',        getTranslated('health_tool_water', context)!,     const Color(0xFF2196F3), const WaterReminderScreen()),
+    _ToolItem('assets/images/health/category/متتبع النوم.webp',      getTranslated('health_tool_sleep', context)!,    const Color(0xFF7C3AED), const SleepTrackerScreen()),
+    _ToolItem('assets/images/health/category/خطواتي.webp',           getTranslated('health_tool_steps', context)!,        const Color(0xFF10B981), const DailyStepsScreen()),
+    _ToolItem('assets/images/health/category/حاسبة الدوره.webp',     getTranslated('health_tool_period', context)!,       const Color(0xFFE91E8C), const PeriodTrackerScreen()),
+    _ToolItem('assets/images/health/category/متابعة الحمل.webp',     getTranslated('health_tool_pregnancy', context)!,    const Color(0xFFFF7043), const PregnancyTrackerScreen()),
   ];
 
-  List<_ToolItem> _vitals(bool a) => [
-    _ToolItem('assets/images/health/category/الضغط.webp',            a?'ضغط الدم':'Blood Pressure', const Color(0xFFEF4444), const BloodPressureScreen()),
-    _ToolItem('assets/images/health/category/السكر.webp',            a?'السكر':'Blood Sugar',        const Color(0xFFFF6B35), const BloodSugarScreen()),
-    _ToolItem('assets/images/health/category/السعرات الحرارية.webp', a?'السعرات':'Calories',         const Color(0xFFF59E0B), const CalorieCounterScreen()),
-    _ToolItem('assets/images/health/category/16.webp',               a?'الوزن / BMI':'BMI',          const Color(0xFF06B6D4), const BMICalculatorScreen()),
+  List<_ToolItem> _vitals() => [
+    _ToolItem('assets/images/health/category/الضغط.webp',            getTranslated('health_tool_blood_pressure', context)!, const Color(0xFFEF4444), const BloodPressureScreen()),
+    _ToolItem('assets/images/health/category/السكر.webp',            getTranslated('health_tool_blood_sugar', context)!,        const Color(0xFFFF6B35), const BloodSugarScreen()),
+    _ToolItem('assets/images/health/category/السعرات الحرارية.webp', getTranslated('health_tool_calories', context)!,         const Color(0xFFF59E0B), const CalorieCounterScreen()),
+    _ToolItem('assets/images/health/category/16.webp',               getTranslated('health_tool_bmi', context)!,          const Color(0xFF06B6D4), const BMICalculatorScreen()),
   ];
 
-  List<_ToolItem> _calcs(bool a) => [
-    _ToolItem('assets/images/health/category/جرعات الادوية.webp',    a?'جرعات الأدوية':'Dosage',     const Color(0xFF3B82F6), const DosageConverterScreen()),
-    _ToolItem('assets/images/health/category/جرعات الاطفال.webp',   a?'جرعات الأطفال':'Kids Dose',  const Color(0xFF8B5CF6), const KidsDosageScreen()),
-    _ToolItem('assets/images/health/category/التفاعلات الكيميائية.webp', a?'التفاعلات':'Drug Interact', const Color(0xFFEC4899), const DrugInteractionScreen()),
-    _ToolItem('assets/images/health/category/تذكير الادوية.webp',    a?'تذكير الدواء':'Pill Remind', const Color(0xFF14B8A6), const MedicationReminderScreen()),
+  List<_ToolItem> _calcs() => [
+    _ToolItem('assets/images/health/category/جرعات الادوية.webp',    getTranslated('health_tool_dosage', context)!,     const Color(0xFF3B82F6), const DosageConverterScreen()),
+    _ToolItem('assets/images/health/category/جرعات الاطفال.webp',   getTranslated('health_tool_kids_dosage', context)!,  const Color(0xFF8B5CF6), const KidsDosageScreen()),
+    _ToolItem('assets/images/health/category/التفاعلات الكيميائية.webp', getTranslated('health_tool_interactions', context)!, const Color(0xFFEC4899), const DrugInteractionScreen()),
+    _ToolItem('assets/images/health/category/تذكير الادوية.webp',    getTranslated('health_tool_medicine_reminder', context)!, const Color(0xFF14B8A6), const MedicationReminderScreen()),
   ];
 
-  List<_ToolItem> _guide(bool a) => [
-    _ToolItem('assets/images/health/category/الإسعافات الأولية.webp', a?'الإسعافات':'First Aid',     const Color(0xFFEF4444), const FirstAidScreen()),
-    _ToolItem('assets/images/health/category/18.webp',               a?'سجلاتي الطبية':'Records',    const Color(0xFF3B82F6), const HealthRecordsScreen()),
-    _ToolItem('assets/images/health/category/الصحه النفسية.webp',    a?'الصحة النفسية':'Mental',     const Color(0xFF7C3AED), const MentalHealthScreen()),
-    _ToolItem('assets/images/health/category/التحاليل الطبية.webp',  a?'التحاليل':'Lab Analysis',   const Color(0xFF06B6D4), const MedicalAnalysisScreen()),
-    _ToolItem('assets/images/health/category/التطعيمات.webp',        a?'التطعيمات':'Vaccines',       const Color(0xFF10B981), const VaccinationScreen()),
-    _ToolItem('assets/images/health/category/17.webp',               a?'التحديات':'Challenges',      const Color(0xFFF59E0B), const HealthChallengesScreen()),
+  List<_ToolItem> _guide() => [
+    _ToolItem('assets/images/health/category/الإسعافات الأولية.webp', getTranslated('health_tool_first_aid', context)!,     const Color(0xFFEF4444), const FirstAidScreen()),
+    _ToolItem('assets/images/health/category/18.webp',               getTranslated('health_tool_records', context)!,    const Color(0xFF3B82F6), const HealthRecordsScreen()),
+    _ToolItem('assets/images/health/category/الصحه النفسية.webp',    getTranslated('health_tool_mental', context)!,     const Color(0xFF7C3AED), const MentalHealthScreen()),
+    _ToolItem('assets/images/health/category/التحاليل الطبية.webp',  getTranslated('health_tool_analysis', context)!,   const Color(0xFF06B6D4), const MedicalAnalysisScreen()),
+    _ToolItem('assets/images/health/category/التطعيمات.webp',        getTranslated('health_tool_vaccines', context)!,       const Color(0xFF10B981), const VaccinationScreen()),
+    _ToolItem('assets/images/health/category/17.webp',               getTranslated('health_tool_challenges', context)!,      const Color(0xFFF59E0B), const HealthChallengesScreen()),
   ];
 }
 
@@ -345,14 +342,12 @@ class _HealthHomeScreenState extends State<HealthHomeScreen>
 class _Header extends StatelessWidget {
   final double score;
   final Color scoreColor;
-  final bool isAr;
   final Color primaryColor;
   final VoidCallback onRefresh;
 
   const _Header({
     required this.score,
     required this.scoreColor,
-    required this.isAr,
     required this.primaryColor,
     required this.onRefresh,
   });
@@ -406,7 +401,7 @@ class _Header extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        isAr ? 'المركز الصحي' : 'Health Hub',
+                        getTranslated('health_center', context)!,
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 22.fz,
@@ -469,7 +464,7 @@ class _Header extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  isAr ? 'نقاطك' : 'Score',
+                                  getTranslated('health_score', context)!,
                                   style: TextStyle(
                                     color: Colors.white60,
                                     fontSize: 10.fz,
@@ -489,7 +484,7 @@ class _Header extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              isAr ? 'مؤشر الصحة اليومي' : 'Daily Health Index',
+                              getTranslated('health_daily_index', context)!,
                               style: TextStyle(
                                 color: Colors.white60,
                                 fontSize: 12.fz,
@@ -498,10 +493,10 @@ class _Header extends StatelessWidget {
                             SizedBox(height: 6.h),
                             Text(
                               score >= 75
-                                  ? (isAr ? 'ممتاز! استمر 🌟' : 'Excellent! Keep it up 🌟')
+                                  ? getTranslated('health_index_excellent', context)!
                                   : score >= 50
-                                      ? (isAr ? 'جيد 👍 أكمل يومك' : 'Good! Keep going 👍')
-                                      : (isAr ? 'ابدأ رحلتك 💪' : 'Start your journey 💪'),
+                                      ? getTranslated('health_index_good', context)!
+                                      : getTranslated('health_index_begin', context)!,
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 15.fz,
@@ -519,7 +514,7 @@ class _Header extends StatelessWidget {
                                   style: TextStyle(color: Colors.white70, fontSize: 11.fz),
                                 ),
                                 Text(
-                                  isAr ? 'التقدم' : 'Progress',
+                                  getTranslated('health_progress', context)!,
                                   style: TextStyle(color: Colors.white70, fontSize: 11.fz),
                                 ),
                               ],
@@ -574,11 +569,10 @@ class _Header extends StatelessWidget {
 // STATS ROW
 // ═════════════════════════════════════════════════════════════════════════════
 class _StatsRow extends StatelessWidget {
-  final bool isAr, isDark;
+  final bool isDark;
   final double water, sleep, steps, mood;
 
   const _StatsRow({
-    required this.isAr,
     required this.isDark,
     required this.water,
     required this.sleep,
@@ -597,13 +591,13 @@ class _StatsRow extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
       child: Row(
         children: [
-          _chip(waterStr, isAr ? 'الماء'   : 'Water', Icons.water_drop_rounded,    const Color(0xFF2196F3), isDark),
+          _chip(waterStr, getTranslated('health_water', context)!, Icons.water_drop_rounded,    const Color(0xFF2196F3), isDark),
           SizedBox(width: 10.w),
-          _chip(sleepStr, isAr ? 'النوم'   : 'Sleep', Icons.nightlight_rounded,    const Color(0xFF7C3AED), isDark),
+          _chip(sleepStr, getTranslated('health_sleep', context)!, Icons.nightlight_rounded,    const Color(0xFF7C3AED), isDark),
           SizedBox(width: 10.w),
-          _chip(stepStr,  isAr ? 'خطوات'  : 'Steps', Icons.directions_walk_rounded,const Color(0xFF10B981), isDark),
+          _chip(stepStr,  getTranslated('health_steps', context)!, Icons.directions_walk_rounded,const Color(0xFF10B981), isDark),
           SizedBox(width: 10.w),
-          _chip(moodStr,  isAr ? 'نفسية'  : 'Mood',  Icons.mood_rounded,           const Color(0xFFF59E0B), isDark),
+          _chip(moodStr,  getTranslated('health_mood', context)!,  Icons.mood_rounded,           const Color(0xFFF59E0B), isDark),
         ],
       ),
     );
@@ -661,14 +655,14 @@ class _NewsSection extends StatelessWidget {
   final List<NewsModel> items;
   final PageController ctrl;
   final int currentPage;
-  final bool isAr, isDark;
+  final bool isDark;
   final Color primaryColor;
   final void Function(int) onPageChanged;
   final VoidCallback onSeeAll;
 
   const _NewsSection({
     required this.items, required this.ctrl, required this.currentPage,
-    required this.isAr, required this.isDark, required this.primaryColor,
+    required this.isDark, required this.primaryColor,
     required this.onPageChanged, required this.onSeeAll,
   });
 
@@ -688,13 +682,13 @@ class _NewsSection extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: primaryColor, borderRadius: BorderRadius.circular(4))),
                 SizedBox(width: 10.w),
-                Text(isAr ? 'أحدث الأخبار' : 'Latest News',
+                Text(getTranslated('health_latest_news', context)!,
                   style: TextStyle(fontSize: 17.fz, fontWeight: FontWeight.bold,
                     color: isDark ? Colors.white : const Color(0xFF0F172A))),
               ]),
               TextButton(
                 onPressed: onSeeAll,
-                child: Text(isAr ? 'عرض الكل' : 'See All',
+                child: Text(getTranslated('seeAll', context)!,
                   style: TextStyle(color: primaryColor, fontWeight: FontWeight.w600, fontSize: 13.fz)),
               ),
             ],
@@ -790,10 +784,10 @@ class _NewsSection extends StatelessWidget {
 // ═════════════════════════════════════════════════════════════════════════════
 class _PremiumTabBar extends StatelessWidget {
   final TabController ctrl;
-  final bool isAr, isDark;
+  final bool isDark;
   final Color pc;
 
-  const _PremiumTabBar({required this.ctrl, required this.isAr, required this.isDark, required this.pc});
+  const _PremiumTabBar({required this.ctrl, required this.isDark, required this.pc});
 
   @override
   Widget build(BuildContext context) {
@@ -820,10 +814,10 @@ class _PremiumTabBar extends StatelessWidget {
         labelStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: 12.fz),
         unselectedLabelStyle: TextStyle(fontWeight: FontWeight.w500, fontSize: 12.fz),
         tabs: [
-          Tab(text: isAr ? 'يومي'   : 'Daily'),
-          Tab(text: isAr ? 'قياسات' : 'Vitals'),
-          Tab(text: isAr ? 'حاسبات' : 'Calcs'),
-          Tab(text: isAr ? 'دليل'   : 'Guide'),
+          Tab(text: getTranslated('health_tab_daily', context)!),
+          Tab(text: getTranslated('health_tab_vitals', context)!),
+          Tab(text: getTranslated('health_tab_calculators', context)!),
+          Tab(text: getTranslated('health_tab_guide', context)!),
         ],
       ),
     );
