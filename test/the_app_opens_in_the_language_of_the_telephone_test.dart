@@ -44,9 +44,14 @@ void main() {
       expect(AppConstants.languages[controller.languageIndex!].languageCode,
           spoken);
       expect(controller.getCurrentLanguage(), spoken == 'ar' ? 'sa' : spoken);
-      expect(DioClient('https://shop.test', null,
-              loggingInterceptor: LoggingInterceptor(),
-              sharedPreferences: preferences).dio!.options.headers[AppConstants.langKey], spoken);
+      expect(
+          DioClient('https://shop.test', null,
+                  loggingInterceptor: LoggingInterceptor(),
+                  sharedPreferences: preferences)
+              .dio!
+              .options
+              .headers[AppConstants.langKey],
+          spoken);
       // What the telephone speaks is not a choice of the reader.
       expect(preferences.getString(AppConstants.languageCode), isNull);
     });
@@ -54,27 +59,36 @@ void main() {
 
   test('whoever chose a language keeps it', () async {
     SpokenLanguage.thePhoneSpeaks(const Locale('it'));
-    final SharedPreferences preferences =
-        await chosen('ar', country: 'SA');
+    final SharedPreferences preferences = await chosen('ar', country: 'SA');
 
-    expect(LocalizationController(
-          sharedPreferences: preferences, dioClient: null).locale, const Locale('ar', 'SA'));
-    expect(DioClient('https://shop.test', null,
-              loggingInterceptor: LoggingInterceptor(),
-              sharedPreferences: preferences).dio!.options.headers[AppConstants.langKey], 'ar');
+    expect(
+        LocalizationController(sharedPreferences: preferences, dioClient: null)
+            .locale,
+        const Locale('ar', 'SA'));
+    expect(
+        DioClient('https://shop.test', null,
+                loggingInterceptor: LoggingInterceptor(),
+                sharedPreferences: preferences)
+            .dio!
+            .options
+            .headers[AppConstants.langKey],
+        'ar');
   });
 
-  test('a language the shop no longer has gives way to the one of the telephone',
+  test(
+      'a language the shop no longer has gives way to the one of the telephone',
       () async {
     SpokenLanguage.thePhoneSpeaks(const Locale('it'));
-    final SharedPreferences preferences =
-        await chosen('bn', country: 'BD');
+    final SharedPreferences preferences = await chosen('bn', country: 'BD');
 
-    expect(LocalizationController(
-          sharedPreferences: preferences, dioClient: null).locale, const Locale('it', 'IT'));
+    expect(
+        LocalizationController(sharedPreferences: preferences, dioClient: null)
+            .locale,
+        const Locale('it', 'IT'));
   });
 
-  test('a page kept in another language than the one of the telephone is not shown',
+  test(
+      'a page kept in another language than the one of the telephone is not shown',
       () async {
     driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
     final AppDatabase pages = AppDatabase.forTesting(NativeDatabase.memory());
