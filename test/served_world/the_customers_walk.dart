@@ -11,6 +11,7 @@ import 'package:syriapharmacy/features/order/screens/order_screen.dart';
 import 'package:syriapharmacy/features/storefront/storefront_scope.dart';
 import 'package:syriapharmacy/helper/route_healper.dart';
 import 'package:syriapharmacy/main.dart' as app;
+import 'package:syriapharmacy/utill/app_constants.dart';
 
 import 'a_customer.dart';
 
@@ -26,11 +27,11 @@ Future<void> walkFromTheHomePageToTwoOrders(WidgetTester tester) async {
   customer.listenToTheApp();
   await customer.see(find.byType(DashBoardScreen));
   await customer.see(homePageOf('SA'));
-  isReadFromTheRight(tester);
+  isReadInTheShopsLanguage(tester);
 
   await moveToTheEmirates(customer);
   expect(homePageOf('SA'), findsNothing);
-  isReadFromTheRight(tester);
+  isReadInTheShopsLanguage(tester);
 
   await signIn(customer);
 
@@ -57,7 +58,7 @@ Future<void> walkFromTheHomePageToTwoOrders(WidgetTester tester) async {
       reason: 'the card is paid');
   expect(find.text(customer.words('pending')), findsOneWidget,
       reason: 'the courier is still to be paid');
-  isReadFromTheRight(tester);
+  isReadInTheShopsLanguage(tester);
   await customer.goBack();
 
   await customer.tap(find.text(customer.words('explore_more_items')));
@@ -119,9 +120,20 @@ Finder homePageOf(String market) => find.descendant(
         widget.constraints?.maxHeight ==
             const <String, double>{'SA': 41, 'AE': 42}[market]));
 
-void isReadFromTheRight(WidgetTester tester) => expect(
-    Directionality.of(tester.element(find.byType(Scaffold).last)),
-    TextDirection.rtl);
+/// The shop speaks the language of the phone, or the first of its own where it does not know that one, and every page is read from the side
+/// that language is written from.
+void isReadInTheShopsLanguage(WidgetTester tester) {
+  final BuildContext page = tester.element(find.byType(Scaffold).last);
+  final Iterable<String?> ofTheShop =
+      AppConstants.languages.map((language) => language.languageCode);
+  final String ofThePhone = tester.platformDispatcher.locale.languageCode;
+  final String language =
+      ofTheShop.contains(ofThePhone) ? ofThePhone : ofTheShop.first!;
+
+  expect(Localizations.localeOf(page).languageCode, language);
+  expect(Directionality.of(page),
+      language == 'ar' ? TextDirection.rtl : TextDirection.ltr);
+}
 
 Future<void> putInTheCart(ACustomer customer, {Seen seen = _unseen}) async {
   await customer.hearItOut();
