@@ -1,6 +1,9 @@
 import 'dart:async';
 import 'package:awesome_notifications/awesome_notifications.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:syriapharmacy/localization/language_constrants.dart';
+import 'package:syriapharmacy/main.dart';
 import 'package:universal_platform/universal_platform.dart';
 
 class NotificationService {
@@ -12,14 +15,15 @@ class NotificationService {
     if (UniversalPlatform.isWeb) return;
 
     await AwesomeNotifications().initialize(
-      UniversalPlatform.isAndroid ? 'resource://mipmap/launcher_icon' : null,
+      // What stands in the status bar: Android reads only where it is, so it is the shape of the sign.
+      UniversalPlatform.isAndroid ? 'resource://drawable/notification_icon' : null,
       [
         NotificationChannel(
           channelGroupKey: 'health_group',
           channelKey: 'health_reminders',
           channelName: 'Health Reminders',
           channelDescription: 'Notification channel for health and medication reminders',
-          defaultColor: const Color(0xFF9D50BB),
+          defaultColor: const Color(0xFF662D91),
           ledColor: Colors.white,
           importance: NotificationImportance.High,
           channelShowBadge: true,
@@ -120,7 +124,7 @@ class NotificationService {
 
   @pragma('vm:entry-point')
   static Future<void> onActionReceivedMethod(ReceivedAction receivedAction) async {
-    debugPrint('Notification tapped: ${receivedAction.payload}');
+    if (kDebugMode) debugPrint('Notification tapped');
   }
 
   Future<void> scheduleMedicationReminder({
@@ -147,12 +151,12 @@ class NotificationService {
       actionButtons: [
         NotificationActionButton(
           key: 'DISMISS',
-          label: 'تم تناول الدواء',
+          label: getTranslated('health_medicine_taken', Get.context!)!,
           actionType: ActionType.DismissAction,
         ),
         NotificationActionButton(
           key: 'OPEN',
-          label: 'فتح التطبيق',
+          label: getTranslated('health_open_the_app', Get.context!)!,
           actionType: ActionType.Default,
         ),
       ],

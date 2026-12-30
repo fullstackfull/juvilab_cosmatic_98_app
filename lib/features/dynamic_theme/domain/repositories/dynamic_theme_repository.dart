@@ -11,7 +11,10 @@ import 'package:syriapharmacy/data/model/api_response.dart';
 import 'package:syriapharmacy/features/dynamic_theme/domain/models/theme_schema.dart';
 import 'package:syriapharmacy/features/dynamic_theme/domain/repositories/dynamic_theme_repository_interface.dart';
 import 'package:syriapharmacy/features/dynamic_theme/engine/capability_registry.dart';
+import 'package:syriapharmacy/features/dynamic_theme/theme_preview.dart';
+import 'package:syriapharmacy/features/storefront/storefront_scope.dart';
 import 'package:syriapharmacy/helper/db_helper.dart';
+import 'package:syriapharmacy/localization/spoken_language.dart';
 import 'package:syriapharmacy/main.dart';
 import 'package:syriapharmacy/utill/app_constants.dart';
 
@@ -22,20 +25,29 @@ import 'package:syriapharmacy/utill/app_constants.dart';
 /// feature would be indefensible. The key is the endpoint, which is the convention that store was
 /// built around.
 class DynamicThemeRepository implements DynamicThemeRepositoryInterface {
-  DynamicThemeRepository({required this.dioClient});
+  DynamicThemeRepository({required this.dioClient, this.localDatabase});
 
   final DioClient dioClient;
+
+  /// The database the pages are kept in: the app's one, unless a test hands in another.
+  final AppDatabase? localDatabase;
+
+  AppDatabase get _database => localDatabase ?? database;
 
   /// The cache key for a page's payload. Namespaced under the endpoint so it cannot collide with
   /// the raw endpoint entry the generic sync layer might write for the same path.
   String _cacheKey(String page) => '${AppConstants.themeHomeUri}::$page';
+
+  /// The language the shop is asked in. A page is composed in it, so it is kept with the page.
+  String? get _language =>
+      SpokenLanguage.of(dioClient.sharedPreferences).languageCode;
 
   /// Forget every cached theme page on disk. Called when the server reports nothing published:
   /// a withdrawn theme kept on disk would come back on every cold start forever.
   @override
   Future<void> dropCachedPayloads() async {
     try {
-      await database.deleteCacheResponsesByPrefix('${AppConstants.themeHomeUri}::');
+      await _database.deleteCacheResponsesByPrefix('${AppConstants.themeHomeUri}::');
     } catch (_) {
       // Losing the delete costs one more stale cold start, never the sync.
     }
@@ -87,13 +99,28 @@ class DynamicThemeRepository implements DynamicThemeRepositoryInterface {
     String? knownChecksum,
   }) async {
     try {
+      // The draft a merchant asked to see, when one was asked for (J-V1). Null in every build that
+      // accepts no preview token, which is every build that does not ask for one.
+      final String? previewToken = ThemePreview.token;
+
       final headers = <String, String>{
         ...ThemeCapabilities.headers,
-        if (knownChecksum != null) 'If-None-Match': '"$knownChecksum"',
+        // Not sent with a preview: a draft is answered with no ETag and never with a 304, and the
+        // checksum this app holds is the PUBLISHED page's, so sending it would ask the server to
+        // compare a draft against a page it is not.
+        if (knownChecksum != null && previewToken == null)
+          'If-None-Match': '"$knownChecksum"',
       };
 
+      // Encoded, so a token can never smuggle a second query parameter into the request. Empty when
+      // no draft was asked for, which leaves the URL byte for byte the one this app has always sent.
+      final String preview = previewToken == null
+          ? ''
+          : '&${ThemePreview.requestKey}=${Uri.encodeQueryComponent(previewToken)}';
+
+      final storefront = StorefrontScope.current;
       final response = await dioClient.get(
-        '${AppConstants.themeHomeUri}?page=$page&device=${deviceClass()}',
+        '${AppConstants.themeHomeUri}?page=$page&device=${deviceClass()}$preview',
         options: Options(
           headers: headers,
           // 304 is the success case this request is built around, and 404 is a real ANSWER
@@ -101,6 +128,12 @@ class DynamicThemeRepository implements DynamicThemeRepositoryInterface {
           validateStatus: (status) => status != null && (status < 400 || status == 404),
         ),
       );
+
+      // A page of the storefront the shopper has left is neither cached nor handed on: cached, it would open as the home page of the one
+      // they are on.
+      if (!StorefrontScope.isCurrent(storefront)) {
+        return ApiResponseModel.withError('storefront_changed');
+      }
 
       if (response.statusCode == 304) {
         return ApiResponseModel.withSuccess(null);
@@ -120,13 +153,20 @@ class DynamicThemeRepository implements DynamicThemeRepositoryInterface {
       final raw = Map<String, dynamic>.from(data);
       final payload = ThemePayload.fromJson(raw);
 
-      // Only a page that actually rendered is worth keeping. Caching an empty payload would give
-      // the next cold start a blank home page to show instantly, which is worse than no cache —
-      // and a page the server just emptied must also stop serving its OLD cached self.
-      if (payload.isRenderable) {
-        await writeCachedPayload(payload, raw);
-      } else {
-        await database.deleteCacheResponseByEndpoint(_cacheKey(payload.page));
+      // A DRAFT is shown and never kept, and is not allowed to evict the published page either: it
+      // is somebody's unfinished work, asked for once, and the shopper who opens the app tomorrow
+      // must get the shop. The answer's own mark decides this, not what this request asked for, so
+      // a draft that arrives by any other route is not kept either.
+      //
+      // Otherwise: only a page that actually rendered is worth keeping. Caching an empty payload
+      // would give the next cold start a blank home page to show instantly, which is worse than no
+      // cache — and a page the server just emptied must also stop serving its OLD cached self.
+      if (!payload.isDraft) {
+        if (payload.isRenderable) {
+          await writeCachedPayload(payload, raw);
+        } else {
+          await _database.deleteCacheResponseByEndpoint(_cacheKey(payload.page));
+        }
       }
 
       return ApiResponseModel.withSuccess(payload);
@@ -157,8 +197,13 @@ class DynamicThemeRepository implements DynamicThemeRepositoryInterface {
   @override
   Future<ThemePayload?> readCachedPayload({String page = 'home'}) async {
     try {
-      final cached = await database.getCacheResponseById(_cacheKey(page));
+      final cached = await _database.getCacheResponseById(_cacheKey(page));
       if (cached == null) return null;
+
+      // Written in a language the app no longer speaks: whoever chose none has changed the one of their telephone.
+      final kept = jsonDecode(cached.header);
+      final language = kept is Map ? kept['language'] : null;
+      if (language != null && language != _language) return null;
 
       final decoded = jsonDecode(cached.response);
       if (decoded is! Map) return null;
@@ -180,10 +225,12 @@ class DynamicThemeRepository implements DynamicThemeRepositoryInterface {
   ) async {
     try {
       await DbHelper.insertOrUpdate(
+        localDatabase: localDatabase,
         id: _cacheKey(payload.page),
         data: CacheResponseCompanion(
           endPoint: Value(_cacheKey(payload.page)),
-          header: Value(jsonEncode({'revision': payload.revision})),
+          header: Value(jsonEncode(
+              {'revision': payload.revision, 'language': _language})),
           response: Value(jsonEncode(raw)),
           isSuccess: const Value(true),
         ),

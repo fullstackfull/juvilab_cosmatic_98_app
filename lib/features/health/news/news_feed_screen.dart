@@ -1,3 +1,5 @@
+import 'package:syriapharmacy/theme/custom_theme_colors.dart';
+import 'package:syriapharmacy/localization/language_constrants.dart';
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +11,7 @@ import 'package:provider/provider.dart';
 import 'package:syriapharmacy/features/health/domain/models/entities/news_model.dart';
 import 'package:syriapharmacy/features/health/domain/models/news_model.dart';
 import 'news_details.dart';
+import 'package:syriapharmacy/theme/experience/aura_look.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -16,7 +19,6 @@ class NewsFeedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final isAr = Localizations.localeOf(context).languageCode == 'ar';
     final primaryColor = Theme.of(context).primaryColor;
 
     return Scaffold(
@@ -25,12 +27,12 @@ class NewsFeedScreen extends StatelessWidget {
         elevation: 0,
         backgroundColor: primaryColor,
         title: Text(
-          isAr ? 'الأخبار' : 'News',
+          getTranslated('news', context)!,
           style: TextStyle(
             fontSize: 20.fz,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
-            fontFamily: 'RHZak',
+            color: BrandColors.onPrimary,
+            fontFamily: WornLook.family,
           ),
         ),
         centerTitle: true,
@@ -42,7 +44,7 @@ class NewsFeedScreen extends StatelessWidget {
           }
 
           if (provider.newsPosts.isEmpty) {
-            return Center(child: Text(isAr ? 'لا توجد أخبار حالياً' : 'No news currently'));
+            return Center(child: Text(getTranslated('health_news_none', context)!));
           }
 
           return SingleChildScrollView(
@@ -82,12 +84,12 @@ class NewsFeedScreen extends StatelessWidget {
                       ),
                       const SizedBox(width: 10),
                       Text(
-                        isAr ? 'آخر الأخبار والمقالات' : 'Latest News & Articles',
+                        getTranslated('health_news_and_articles', context)!,
                         style: TextStyle(
                           fontSize: 16.fz,
                           fontWeight: FontWeight.bold,
                           color: isDark ? Colors.white : Colors.black87,
-                          fontFamily: 'RHZak',
+                          fontFamily: WornLook.family,
                         ),
                       ),
                     ],
@@ -149,7 +151,7 @@ class NewsFeedScreen extends StatelessWidget {
                   color: isDark ? Colors.white : Colors.black87,
                   fontSize: 14.fz,
                   fontWeight: FontWeight.bold,
-                  fontFamily: 'RHZak',
+                  fontFamily: WornLook.family,
                 ),
               ),
             ),
@@ -205,7 +207,7 @@ class NewsFeedScreen extends StatelessWidget {
                     color: isDark ? Colors.white : Colors.black87,
                     fontSize: 12.fz,
                     fontWeight: FontWeight.bold,
-                    fontFamily: 'RHZak',
+                    fontFamily: WornLook.family,
                   ),
                 ),
               ),
@@ -268,7 +270,7 @@ class NewsFeedScreen extends StatelessWidget {
                         color: isDark ? Colors.white : Colors.black87,
                         fontSize: 13.fz,
                         fontWeight: FontWeight.bold,
-                        fontFamily: 'RHZak',
+                        fontFamily: WornLook.family,
                       ),
                     ),
                     const SizedBox(height: 8),

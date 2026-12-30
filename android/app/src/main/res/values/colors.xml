@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="launch_background">#FF1A0940</color>
-    <color name="notification_color">#652C90</color>
+    <color name="launch_background">#FFFFFFFF</color>
+    <color name="notification_color">#662D91</color>
 </resources>

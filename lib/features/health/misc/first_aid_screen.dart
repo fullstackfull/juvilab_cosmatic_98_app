@@ -83,7 +83,7 @@ class _FirstAidScreenState extends State<FirstAidScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text((getTranslated('callAmbulance', context) ?? 'callAmbulance'), style: const TextStyle(color: Colors.redAccent, fontWeight: FontWeight.bold)),
-                Text('911 / 110', style: TextStyle(color: isDark ? Colors.white : Colors.black87, fontSize: 18, fontWeight: FontWeight.w900)),
+                Text('112', style: TextStyle(color: isDark ? Colors.white : Colors.black87, fontSize: 18, fontWeight: FontWeight.w900)),
               ],
             ),
           ),
@@ -93,114 +93,21 @@ class _FirstAidScreenState extends State<FirstAidScreen> {
     );
   }
 
-  List<String> _getInstructions(String name, bool isAr) {
-    if (name.contains('حروق') || name.contains('Burn')) {
-      return isAr ? [
-        'قم بتبريد الحرق بماء جارٍ بارد (ليس مثلجاً) لمدة 10 إلى 20 دقيقة.',
-        'قم بإزالة الخواتم أو المجوهرات من المنطقة المصابة قبل أن تتورم.',
-        'لا تفتح الفقاعات المائية لتجنب العدوى.',
-        'غطِّ الحرق بضمادة معقمة غير لاصقة.'
-      ] : [
-        'Cool the burn under cool running water for 10-20 minutes.',
-        'Remove rings or tight items from the burned area before it swells.',
-        'Don\'t break blisters to prevent infection.',
-        'Cover the burn loosely with a sterile, non-stick bandage.'
+  /// What to do, step by step; [kind] is the key the category is named under, for its name is another word in every language.
+  List<String> _getInstructions(String kind, BuildContext context) => [
+        for (int step = 1; step <= 4; step++)
+          getTranslated('first_aid_${kind}_$step', context)!,
       ];
-    } else if (name.contains('اختناق') || name.contains('Chok')) {
-      return isAr ? [
-        'قم بإجراء 5 ضربات على الظهر بين لوحي الكتف.',
-        'قم بإجراء 5 ضغطات بطنية (مناورة هايمليخ) أعلى السرة.',
-        'استمر بالتبديل حتى يخرج الجسم الغريب أو يفقد المصاب الوعي.',
-        'اتصل بالإسعاف فوراً إذا فقد المصاب الوعي وابدأ الإنعاش القلبي.'
-      ] : [
-        'Give 5 back blows between the shoulder blades.',
-        'Give 5 abdominal thrusts (Heimlich maneuver).',
-        'Alternate until the blockage is dislodged or person faints.',
-        'Call 911 immediately if they lose consciousness and start CPR.'
-      ];
-    } else if (name.contains('نزيف') || name.contains('Bleed')) {
-      return isAr ? [
-        'اضغط بقوة ومباشرة على الجرح باستخدام قطعة قماش نظيفة أو ضمادة.',
-        'ارفع الجزء المصاب فوق مستوى القلب إن أمكن لتقليل تدفق الدم.',
-        'إذا استمر النزيف، أضف ضمادة أخرى فوق الأولى ولا تزل الأولى أبداً.',
-        'اطلب المساعدة الطبية فوراً إذا كان النزيف شديداً.'
-      ] : [
-        'Apply firm, direct pressure on the wound with a clean cloth.',
-        'Elevate the injured area above the heart if possible.',
-        'If blood bleeds through, add another bandage on top. Don\'t remove the first.',
-        'Seek medical help immediately for severe bleeding.'
-      ];
-    } else if (name.contains('كسور') || name.contains('Fract')) {
-      return isAr ? [
-        'لا تحاول تحريك المصاب أو إعادة العظم إلى مكانه.',
-        'قم بتثبيت المنطقة المصابة باستخدام جبيرة مؤقتة.',
-        'ضع كمادات ثلج (ملفوفة في قماش) على المنطقة لتقليل التورم.',
-        'اتصل بالإسعاف واستمر في طمأنة المصاب حتى وصول المساعدة.'
-      ] : [
-        'Do not try to move the person or realign the bone.',
-        'Immobilize the injured area using a temporary splint.',
-        'Apply ice packs (wrapped in cloth) to reduce swelling.',
-        'Call emergency services and reassure the person until help arrives.'
-      ];
-    } else if (name.contains('إغماء') || name.contains('Faint')) {
-      return isAr ? [
-        'ضع المصاب على ظهره وارفع ساقيه أعلى من مستوى القلب.',
-        'قم بفك أي ملابس ضيقة حول الرقبة أو الخصر لضمان تنفس أفضل.',
-        'تأكد من وجود مجرى هواء مفتوح وتحقق من التنفس.',
-        'إذا لم يستعد الوعي خلال دقيقة، اتصل بالإسعاف فوراً.'
-      ] : [
-        'Lay the person flat on their back and elevate their legs.',
-        'Loosen any tight clothing around the neck or waist.',
-        'Ensure the airway is open and check for breathing.',
-        'If they don\'t regain consciousness within a minute, call 911.'
-      ];
-    } else if (name.contains('تسمم') || name.contains('Poison')) {
-      return isAr ? [
-        'اتصل بمركز السموم أو الطوارئ فوراً للحصول على التوجيه.',
-        'لا تجبر المصاب على التقيؤ ما لم يطلب منك المختصون ذلك.',
-        'اجمع أي عبوات أدوية قريبة لمساعدة الطبيب في التشخيص.',
-        'إذا كان السم ملامساً للجلد، اغسله بالماء الجاري بكثرة.'
-      ] : [
-        'Call poison control or emergency services immediately.',
-        'Do not induce vomiting unless told to do so by professionals.',
-        'Gather any nearby pill bottles to help doctors identify the poison.',
-        'If skin exposure occurred, wash the area with plenty of running water.'
-      ];
-    } else if (name.contains('الإنعاش') || name.contains('CPR')) {
-      return isAr ? [
-        'تأكد من أمان المكان وتحقق من وعي المصاب.',
-        'اطلب المساعدة فوراً (اتصل بالإسعاف).',
-        'ضع كعب يدك في منتصف الصدر واضغط بقوة وسرعة (100-120 ضغطة/دقيقة).',
-        'استمر في الضغط حتى وصول المساعدة أو استعادة الوعي.'
-      ] : [
-        'Check the scene for safety and check the person\'s responsiveness.',
-        'Call for help immediately (Call 911).',
-        'Place the heel of your hand in the center of the chest and push hard and fast.',
-        'Continue compressions until help arrives or the person regains consciousness.'
-      ];
-    }
-    return isAr ? [
-      'تأكد من سلامتك وسلامة المصاب أولاً.',
-      'اطلب المساعدة الطبية عند الحاجة.',
-      'ابقَ هادئاً وطمئن المصاب.',
-      'تجنب تحريك المصاب إذا كان هناك شك بوجود إصابة.'
-    ] : [
-      'Ensure safety for yourself and the injured person first.',
-      'Call for medical help when necessary.',
-      'Stay calm and reassure the injured person.',
-      'Avoid moving the person if a severe injury is suspected.'
-    ];
-  }
 
   Widget _buildCategoryGrid() {
     final categories = [
-      {'name': (getTranslated('burns', context) ?? 'burns'), 'icon': Icons.fire_hydrant_alt},
-      {'name': (getTranslated('choking', context) ?? 'choking'), 'icon': Icons.air},
-      {'name': (getTranslated('bleeding', context) ?? 'bleeding'), 'icon': Icons.bloodtype},
-      {'name': (getTranslated('fractures', context) ?? 'fractures'), 'icon': Icons.healing},
-      {'name': (getTranslated('fainting', context) ?? 'fainting'), 'icon': Icons.person_off},
-      {'name': (getTranslated('poisoning', context) ?? 'poisoning'), 'icon': Icons.warning},
-      {'name': (getTranslated('cpr', context) ?? 'cpr'), 'icon': Icons.favorite},
+      {'kind': 'burns', 'name': getTranslated('burns', context)!, 'icon': Icons.fire_hydrant_alt},
+      {'kind': 'choking', 'name': getTranslated('choking', context)!, 'icon': Icons.air},
+      {'kind': 'bleeding', 'name': getTranslated('bleeding', context)!, 'icon': Icons.bloodtype},
+      {'kind': 'fractures', 'name': getTranslated('fractures', context)!, 'icon': Icons.healing},
+      {'kind': 'fainting', 'name': getTranslated('fainting', context)!, 'icon': Icons.person_off},
+      {'kind': 'poisoning', 'name': getTranslated('poisoning', context)!, 'icon': Icons.warning},
+      {'kind': 'cpr', 'name': getTranslated('cpr', context)!, 'icon': Icons.favorite},
     ];
     return GridView.builder(
       shrinkWrap: true,
@@ -214,8 +121,7 @@ class _FirstAidScreenState extends State<FirstAidScreen> {
         final isDark = Theme.of(context).brightness == Brightness.dark;
         return InkWell(
           onTap: () {
-            final isAr = Localizations.localeOf(context).languageCode == 'ar';
-            final steps = _getInstructions(name, isAr);
+            final steps = _getInstructions(category['kind'] as String, context);
             showModalBottomSheet(
               context: context,
               backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -269,7 +175,7 @@ class _FirstAidScreenState extends State<FirstAidScreen> {
                           onPressed: () => Navigator.pop(context),
                           style: ElevatedButton.styleFrom(backgroundColor: Colors.redAccent, padding: const EdgeInsets.symmetric(vertical: 12), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15))),
                           icon: const Icon(Icons.check, color: Colors.white),
-                          label: Text(isAr ? 'حسناً، فهمت' : 'Got it', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                          label: Text(getTranslated('health_understood', context)!, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
                         ),
                       ),
                     ],

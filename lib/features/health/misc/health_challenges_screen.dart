@@ -16,11 +16,11 @@ class _HealthChallengesScreenState extends State<HealthChallengesScreen> {
   bool _loading = true;
   int _userPoints = 1250;
   
-  List<Map<String, dynamic>> _getDailyChallenges(bool isAr) => [
-    {'id': 'water_master', 'title': isAr ? 'بطل المياه' : 'Hydration Master', 'desc': isAr ? 'اشرب ٣ لتر من المياه يومياً' : 'Drink 3L of water daily', 'points': 500, 'icon': Icons.local_drink, 'color': Colors.blue},
-    {'id': 'step_hero', 'title': isAr ? 'بطل الخطوات' : 'Steps Hero', 'desc': isAr ? 'امش ١٠،٠٠٠ خطوة اليوم' : 'Walk 10,000 steps today', 'points': 800, 'icon': Icons.directions_walk, 'color': Colors.orange},
-    {'id': 'zen_master', 'title': isAr ? 'بطل الاسترخاء' : 'Zen Master', 'desc': isAr ? 'تدرب على التنفس ٤-٧-٨ مرتين' : 'Practice 4-7-8 breathing twice', 'points': 300, 'icon': Icons.self_improvement, 'color': Colors.purple},
-    {'id': 'early_bird', 'title': isAr ? 'الطائر المبكر' : 'Early Bird', 'desc': isAr ? 'استيقظ قبل ٧:٠٠ صباحاً' : 'Wake up before 7:00 AM', 'points': 400, 'icon': Icons.wb_sunny, 'color': Colors.amber},
+  List<Map<String, dynamic>> _getDailyChallenges(BuildContext context) => [
+    {'id': 'water_master', 'title': getTranslated('health_challenge_water', context)!, 'desc': getTranslated('health_challenge_water_what', context)!, 'points': 500, 'icon': Icons.local_drink, 'color': Colors.blue},
+    {'id': 'step_hero', 'title': getTranslated('health_challenge_steps', context)!, 'desc': getTranslated('health_challenge_steps_what', context)!, 'points': 800, 'icon': Icons.directions_walk, 'color': Colors.orange},
+    {'id': 'zen_master', 'title': getTranslated('health_challenge_calm', context)!, 'desc': getTranslated('health_challenge_calm_what', context)!, 'points': 300, 'icon': Icons.self_improvement, 'color': Colors.purple},
+    {'id': 'early_bird', 'title': getTranslated('health_challenge_early', context)!, 'desc': getTranslated('health_challenge_early_what', context)!, 'points': 400, 'icon': Icons.wb_sunny, 'color': Colors.amber},
   ];
 
   late List<Map<String, dynamic>> _dailyChallenges;
@@ -34,8 +34,7 @@ class _HealthChallengesScreenState extends State<HealthChallengesScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final isAr = Localizations.localeOf(context).languageCode == 'ar';
-    _dailyChallenges = _getDailyChallenges(isAr);
+    _dailyChallenges = _getDailyChallenges(context);
   }
 
   Future<void> _initHive() async {
@@ -58,7 +57,6 @@ class _HealthChallengesScreenState extends State<HealthChallengesScreen> {
     final c = _dailyChallenges[index];
     if (c['isCompleted']) return;
 
-    final isAr = Localizations.localeOf(context).languageCode == 'ar';
 
     setState(() {
       c['isCompleted'] = true;
@@ -78,8 +76,8 @@ class _HealthChallengesScreenState extends State<HealthChallengesScreen> {
           children: [
             const Icon(Icons.stars, color: Colors.amber, size: 80).animate().scale(duration: 500.ms, curve: Curves.elasticOut),
             const SizedBox(height: 20),
-            Text(isAr ? 'أحسنت!' : 'Well Done!', style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
-            Text(isAr ? 'لقد ربحت النقاط!' : 'You earned points!', style: const TextStyle(color: Colors.white70)),
+            Text(getTranslated('health_well_done', context)!, style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+            Text(getTranslated('health_points_earned', context)!, style: const TextStyle(color: Colors.white70)),
           ],
         ),
       ),
@@ -224,10 +222,9 @@ class _HealthChallengesScreenState extends State<HealthChallengesScreen> {
   }
 
   Widget _buildLeaderboardPreview( bool isDark) {
-    final isAr = Localizations.localeOf(context).languageCode == 'ar';
     final leaderboard = [
-      {'name': isAr ? 'أحمد علي' : 'Ahmed Ali', 'points': 2500, 'rank': 1},
-      {'name': isAr ? 'سارة محمود' : 'Sara Mahmoud', 'points': 1800, 'rank': 2},
+      {'name': getTranslated('health_leader_first', context)!, 'points': 2500, 'rank': 1},
+      {'name': getTranslated('health_leader_second', context)!, 'points': 1800, 'rank': 2},
       {'name': (getTranslated('youLabel', context) ?? 'youLabel'), 'points': _userPoints, 'rank': 3},
     ];
 

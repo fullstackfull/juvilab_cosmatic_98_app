@@ -43,6 +43,8 @@ class Images {
   static const String currency = 'assets/images/currency.png';
   static const String noData = 'assets/images/no_data.png';
   static const String bag = 'assets/images/bag.png';
+  static const String sceneLight = 'assets/images/scene_light.webp';
+  static const String sceneDark = 'assets/images/scene_dark.webp';
   static const String placeholder = 'assets/images/placeholder_1x1.png';
   static const String aboutUs = 'assets/images/about_us.png';
   static const String contactUs = 'assets/images/contact_us.png';
@@ -164,6 +166,8 @@ class Images {
   static const String noTicket = 'assets/images/no_ticket.png';
   static const String exitIcon = 'assets/images/exit_icon.png';
   static const String en = 'assets/images/en.png';
+  static const String fr = 'assets/images/fr.png';
+  static const String it = 'assets/images/it.png';
   static const String bn = 'assets/images/bn.png';
   static const String hi = 'assets/images/in.png';
   static const String es = 'assets/images/es.png';

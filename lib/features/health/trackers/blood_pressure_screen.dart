@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import 'package:syriapharmacy/helper/date_converter.dart';
 import 'package:syriapharmacy/localization/language_constrants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -95,9 +96,8 @@ class _BloodPressureScreenState extends State<BloodPressureScreen> {
       int dia = (last['value2'] as num).toInt();
       latestBP = '$sys/$dia';
       
-      if (sys < 90 || dia < 60) {
-        status = getTranslated('low', context) ?? 'Low';
-      } else if (sys > 120 || dia > 80) status = getTranslated('high', context) ?? 'High';
+      if (sys < 90 || dia < 60) status = getTranslated('low', context) ?? 'Low';
+      else if (sys > 120 || dia > 80) status = getTranslated('high', context) ?? 'High';
       else status = getTranslated('normal', context) ?? 'Normal';
     }
 
@@ -148,7 +148,7 @@ class _BloodPressureScreenState extends State<BloodPressureScreen> {
             final rec = _records[index];
             final sys = (rec['value1'] as num).toInt();
             final dia = (rec['value2'] as num).toInt();
-            final time = DateFormat('hh:mm a').format(DateTime.parse(rec['timestamp']));
+            final time = DateConverter.timeOf(DateTime.parse(rec['timestamp']));
             return _buildHistoryItem('$sys/$dia ${(getTranslated('mmHg', context) ?? 'mmHg')}', time, isDark);
           },
         ),
