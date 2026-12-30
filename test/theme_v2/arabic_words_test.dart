@@ -89,8 +89,11 @@ void main() {
         tester.getTopLeft(prices.first).dy, tester.getTopLeft(prices.last).dy);
   });
 
-  for (final (double width, double textScale, int columns)
-      in <(double, double, int)>[(320, 1.3, 3), (390, 1, 4), (390, 1.3, 4)]) {
+  for (final (double width, double textScale, int columns) in <(
+    double,
+    double,
+    int
+  )>[(320, 1.3, 4), (320, 1.4, 3), (390, 1, 4), (390, 1.3, 4)]) {
     testWidgets(
         'no category is cut in the middle of a word at $width, text $textScale',
         (WidgetTester tester) async {
