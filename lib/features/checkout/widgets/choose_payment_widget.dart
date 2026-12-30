@@ -85,7 +85,7 @@ class ChoosePaymentWidget extends StatelessWidget {
         title: 'cash_on_delivery',
         note: change > 0
             ? '${getTranslated('change_amount', context)}: '
-                '${inOnePiece('${PriceConverter.amountToType(context, change)} ${PriceConverter.currencySymbolToShow(context) ?? ''}')}'
+                '${inOnePiece(PriceConverter.amountInWords(context, change))}'
             : null,
       );
     }
