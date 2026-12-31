@@ -3196,5 +3196,14 @@
   "privacy_measuring_entry": "Misurazione e pubblicità",
   "privacy_push_title": "Possiamo informarvi su offerte e novità?",
   "privacy_push_note": "Arrivano come notifiche dell'app. Ciò che riguarda i vostri ordini viene sempre inviato, qualunque sia la risposta. Potete cambiare risposta nelle impostazioni in qualsiasi momento.",
-  "privacy_push_entry": "Offerte tramite notifica"
+  "privacy_push_entry": "Offerte tramite notifica",
+  "known_to_this_shop": "Verificato da questo negozio",
+  "see_what_they_chose": "Vedi la selezione",
+  "about_them": "Informazioni",
+  "chosen_by": "Scelto da",
+  "people_and_shops": "Persone e negozi",
+  "search_by_name": "Cerca per nome",
+  "nobody_here_yet": "Qui non c’è ancora nessuno",
+  "page_no_longer_here": "Questa pagina non è più disponibile",
+  "watch_the_film": "Guarda il video"
 }
