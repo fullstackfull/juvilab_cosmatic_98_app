@@ -6,6 +6,7 @@ import 'package:syriapharmacy/common/page/aura_figures.dart';
 import 'package:syriapharmacy/features/splash/controllers/splash_controller.dart';
 import 'package:syriapharmacy/features/splash/domain/models/config_model.dart';
 import 'package:syriapharmacy/features/storefront/storefront_config.dart';
+import 'package:syriapharmacy/helper/amount_in_words.dart';
 import 'package:syriapharmacy/helper/price_converter.dart';
 
 import 'app_screen_harness.dart';
@@ -55,13 +56,15 @@ Future<T> _said<T>(WidgetTester tester, String language,
     T Function(BuildContext context) write,
     {_InEuro? shop}) async {
   late T said;
-  await ScreenHarness.open(tester, locale: Locale(language),
-      screen: Builder(builder: (BuildContext context) {
-    said = write(context);
-    return const SizedBox();
-  }), providers: <SingleChildWidget>[
-    ChangeNotifierProvider<SplashController>.value(value: shop ?? _InEuro())
-  ]);
+  await ScreenHarness.open(tester,
+      locale: Locale(language),
+      screen: _readIn(language, Builder(builder: (BuildContext context) {
+        said = write(context);
+        return const SizedBox();
+      })),
+      providers: <SingleChildWidget>[
+        ChangeNotifierProvider<SplashController>.value(value: shop ?? _InEuro())
+      ]);
   await tester.pump();
 
   return said;
@@ -119,7 +122,7 @@ void main() {
         '1,234.50€');
   }, skip: StorefrontConfig.enabled);
 
-  testWidgets('a share is written with a point everywhere',
+  testWidgets('a share has the marks of the language as well',
       (WidgetTester tester) async {
     expect(
         await _said(
@@ -127,14 +130,13 @@ void main() {
             'fr',
             (BuildContext context) => PriceConverter.percentageCalculation(
                 context, 100, 12.5, 'percent')),
-        '-12.5%');
+        '-12,5\u00A0%');
   });
 
   testWidgets('an amount is written before a page is built',
       (WidgetTester tester) async {
     await ScreenHarness.open(tester,
-        locale: const Locale('fr'),
-        screen: const _WritesAtOnce(),
+        screen: _readIn('fr', const _WritesAtOnce()),
         providers: <SingleChildWidget>[
           ChangeNotifierProvider<SplashController>.value(value: _InEuro())
         ]);
@@ -158,6 +160,15 @@ void main() {
           <(String, bool)>[('1,234', true)]);
     });
 
+    test('is a part of a hundred in the marks of the language', () {
+      expect(AmountInWords.percent('12.5', language: 'fr'), '12,5\u00A0%');
+      expect(AmountInWords.percent('12.5', language: 'it'), '12,5%');
+      expect(AmountInWords.percent('12.5', language: 'en'), '12.5%');
+      expect(AmountInWords.percent('12.5', language: 'ar'), '12.5%');
+      expect(AuraMoney.partsOf('12,5\u00A0%', language: 'fr'),
+          <(String, bool)>[('12', true), (',5', false), ('\u00A0%', false)]);
+    });
+
     test('is told from other words', () {
       for (final List<String> written in _written.values) {
         for (final String amount in written) {
@@ -168,6 +179,16 @@ void main() {
     });
   });
 }
+
+/// [child] for a reader of [language], one the app itself need not have the words of.
+Widget _readIn(String language, Widget child) => Localizations(
+      locale: Locale(language),
+      delegates: const <LocalizationsDelegate<dynamic>>[
+        DefaultWidgetsLocalizations.delegate,
+        DefaultMaterialLocalizations.delegate,
+      ],
+      child: child,
+    );
 
 class _WritesAtOnce extends StatefulWidget {
   const _WritesAtOnce();

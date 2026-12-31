@@ -407,7 +407,7 @@ class PriceConverter {
         Provider.of<SplashController>(context, listen: false).configModel;
     // A share is not a price: 15% has no need of the places a currency is written with.
     String share(String? written) =>
-        '-${(written ?? '0').contains('.') ? written!.replaceFirst(RegExp(r'\.?0+$'), '') : written ?? '0'}%';
+        '-${AmountInWords.percent((written ?? '0').contains('.') ? written!.replaceFirst(RegExp(r'\.?0+$'), '') : written ?? '0', language: AmountInWords.languageOf(context))}';
     if (configModel == null) {
       return share(discount?.toStringAsFixed(2));
     }
