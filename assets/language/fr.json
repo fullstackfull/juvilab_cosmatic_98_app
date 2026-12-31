@@ -3205,5 +3205,16 @@
   "search_by_name": "Rechercher par nom",
   "nobody_here_yet": "Il n’y a encore personne ici",
   "page_no_longer_here": "Cette page n’est plus disponible",
-  "watch_the_film": "Voir la vidéo"
+  "watch_the_film": "Voir la vidéo",
+  "shop_of_name": "La boutique de {name}",
+  "search_in_this_small_shop": "Rechercher dans cette boutique",
+  "in_your_basket": "Dans votre panier",
+  "to_the_basket": "Voir le panier",
+  "your_order_is_with": "Votre commande est chez {shop}",
+  "back_to_the_shop_of": "Retour à la boutique de {name}",
+  "each_product_names_its_seller": "Le vendeur est indiqué sur chaque produit.",
+  "results_for": "Résultats pour {words}",
+  "nothing_of_this_name_here": "Rien de ce nom dans cette boutique",
+  "small_shop_is_closed": "Cette boutique est fermée pour le moment",
+  "nothing_in_this_shop_yet": "Il n’y a rien dans cette boutique pour le moment"
 }
