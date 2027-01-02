@@ -10,6 +10,18 @@
       "rule": "credential-file",
       "path": "docs/design-register/auth.json",
       "reason": "The register of how the screens of the feature `auth` are drawn: names of widgets and one sentence about each. It holds no credential; only its file name looks like one."
+    },
+    {
+      "rule": "credential-literal",
+      "path": "assets/language/fr.json",
+      "line": 2740,
+      "reason": "The name of the field for the present password, in French. It stood on main before this work; the file was put into the order of the English one. No value of any setting is in this file."
+    },
+    {
+      "rule": "credential-literal",
+      "path": "assets/language/it.json",
+      "line": 2740,
+      "reason": "The name of the field for the present password, in Italian. It stood on main before this work; the file was put into the order of the English one. No value of any setting is in this file."
     }
   ]
 }
